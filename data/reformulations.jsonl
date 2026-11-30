@@ -312,3 +312,19 @@
 {"id": "919d061d226369c0c7ddd836", "count": 1, "condition": "narrower scope within loss-landscape geometry and basin stability (run 2026-11-26)", "at": "2026-11-26T15:54:02+00:00"}
 {"id": "c3d8eb89dbc333279ba3b8f4", "count": 1, "condition": "narrower scope within loss-landscape geometry and basin stability (run 2026-11-26)", "at": "2026-11-26T15:54:02+00:00"}
 {"id": "1e3582edba7d9c14f366ec5c", "count": 1, "condition": "narrower scope within model collapse, variance suppression and recursive training (run 2026-11-26)", "at": "2026-11-26T15:54:02+00:00"}
+{"id": "614ab033938dd3e4fa1891f7", "count": 2, "condition": "narrower scope within loss-landscape geometry and basin stability (run 2026-11-30)", "at": "2026-11-30T17:33:32+00:00"}
+{"id": "919d061d226369c0c7ddd836", "count": 2, "condition": "narrower scope within loss-landscape geometry and basin stability (run 2026-11-30)", "at": "2026-11-30T17:33:32+00:00"}
+{"id": "28844fb9cc9e687c6df4fae0", "count": 1, "condition": "narrower scope within loss-landscape geometry and basin stability (run 2026-11-30)", "at": "2026-11-30T17:33:32+00:00"}
+{"id": "c3d8eb89dbc333279ba3b8f4", "count": 2, "condition": "narrower scope within loss-landscape geometry and basin stability (run 2026-11-30)", "at": "2026-11-30T17:33:32+00:00"}
+{"id": "5cdc2f5a176998eab04704f3", "count": 1, "condition": "narrower scope within loss-landscape geometry and basin stability (run 2026-11-30)", "at": "2026-11-30T17:33:32+00:00"}
+{"id": "3bf0c1ef878e21d4cce66e84", "count": 1, "condition": "narrower scope within Fisher information and thermodynamics of learning (run 2026-11-30)", "at": "2026-11-30T17:33:32+00:00"}
+{"id": "1e3582edba7d9c14f366ec5c", "count": 2, "condition": "narrower scope within model collapse, variance suppression and recursive training (run 2026-11-30)", "at": "2026-11-30T17:33:32+00:00"}
+{"id": "9daa62f33adf5e1066873e10", "count": 1, "condition": "narrower scope within loss-landscape geometry and basin stability (run 2026-11-30)", "at": "2026-11-30T17:33:32+00:00"}
+{"id": "f33c879d60d07bfc1d20e04b", "count": 1, "condition": "narrower scope within loss-landscape geometry and basin stability (run 2026-11-30)", "at": "2026-11-30T17:33:32+00:00"}
+{"id": "91f6531efad4815bb7e8844f", "count": 1, "condition": "narrower scope within loss-landscape geometry and basin stability (run 2026-11-30)", "at": "2026-11-30T17:33:32+00:00"}
+{"id": "a3a5ba54467a653fb964de48", "count": 1, "condition": "narrower scope within loss-landscape geometry and basin stability (run 2026-11-30)", "at": "2026-11-30T17:33:32+00:00"}
+{"id": "9f79b2796ba78ba5a735b2ae", "count": 1, "condition": "narrower scope within loss-landscape geometry and basin stability (run 2026-11-30)", "at": "2026-11-30T17:33:32+00:00"}
+{"id": "851d3e8d21f1e061b25c8c9f", "count": 1, "condition": "narrower scope within loss-landscape geometry and basin stability (run 2026-11-30)", "at": "2026-11-30T17:33:32+00:00"}
+{"id": "6e8efa5ee47786f9b9d309bf", "count": 1, "condition": "narrower scope within loss-landscape geometry and basin stability (run 2026-11-30)", "at": "2026-11-30T17:33:32+00:00"}
+{"id": "d53a9811e63a7a95dd22cecd", "count": 1, "condition": "narrower scope within safety drift, alignment repair and parameter-space monitoring (run 2026-11-30)", "at": "2026-11-30T17:33:32+00:00"}
+{"id": "09f1cab5ede4ed5c0ca3d470", "count": 1, "condition": "narrower scope within hidden variable detection / causal discovery from residuals (run 2026-11-30)", "at": "2026-11-30T17:33:32+00:00"}
