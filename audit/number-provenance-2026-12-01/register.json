@@ -15,7 +15,12 @@
    "values": 3532,
    "files": 5
   },
-  "values_edited": 0
+  "values_edited": 0,
+  "efficiency_scope_missing": 0,
+  "slots_added_2026_12_01": [
+   "boundary",
+   "environment_window"
+  ]
  },
  "rows": [
   {
@@ -37,7 +42,9 @@
    "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
    "reviewer": null,
    "review_outcome": null,
-   "status": "PROPOSED"
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
   },
   {
    "id": "NP-002",
@@ -58,7 +65,9 @@
    "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
    "reviewer": null,
    "review_outcome": null,
-   "status": "PROPOSED"
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
   },
   {
    "id": "NP-003",
@@ -77,7 +86,9 @@
    "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
    "reviewer": null,
    "review_outcome": null,
-   "status": "PROPOSED"
+   "status": "PROPOSED",
+   "boundary": null,
+   "environment_window": null
   }
  ],
  "computed_output_files": {
