@@ -1,0 +1,90 @@
+{
+ "summary": {
+  "repo": "JinnZ2/Geometric-manifold-",
+  "base_commit": "1c55e40a89b03cc1167c7e7d7b135eeb8a73ef83",
+  "date": "2026-12-01",
+  "scanner": "numcheck.py (copy in JinnZ2/Living-Intelligence-Database audit/number-provenance-2026-12-01)",
+  "status": "PROPOSED",
+  "counts": {
+   "UNSOURCED": 3
+  },
+  "kind_hint_counts": {
+   "DESIGN_OR_EXAMPLE": 3
+  },
+  "computed_output_excluded": {
+   "values": 3532,
+   "files": 5
+  },
+  "values_edited": 0
+ },
+ "rows": [
+  {
+   "id": "NP-001",
+   "file": "sims/rate_induced_escape/config.json",
+   "json_path": "scenario.initial_drift_strength",
+   "value": 0.08,
+   "candidate_class": "UNSOURCED",
+   "signals": [
+    "PRECISION_EXCESS"
+   ],
+   "kind_hint": "DESIGN_OR_EXAMPLE",
+   "source_present": false,
+   "suspected_origin": "PATTERN_FILL_SUSPECTED",
+   "reference_condition": null,
+   "units": null,
+   "method": null,
+   "rationale": null,
+   "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
+   "reviewer": null,
+   "review_outcome": null,
+   "status": "PROPOSED"
+  },
+  {
+   "id": "NP-002",
+   "file": "sims/kappa_eff_leading/config.json",
+   "json_path": "scenario.initial_drift_strength",
+   "value": 0.08,
+   "candidate_class": "UNSOURCED",
+   "signals": [
+    "PRECISION_EXCESS"
+   ],
+   "kind_hint": "DESIGN_OR_EXAMPLE",
+   "source_present": false,
+   "suspected_origin": "PATTERN_FILL_SUSPECTED",
+   "reference_condition": null,
+   "units": null,
+   "method": null,
+   "rationale": null,
+   "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
+   "reviewer": null,
+   "review_outcome": null,
+   "status": "PROPOSED"
+  },
+  {
+   "id": "NP-003",
+   "file": "sims/kappa_eff_leading/config.json",
+   "json_path": "grading.max_null_false_alarm_rate",
+   "value": 0.2,
+   "candidate_class": "UNSOURCED",
+   "signals": [],
+   "kind_hint": "DESIGN_OR_EXAMPLE",
+   "source_present": false,
+   "suspected_origin": "PATTERN_FILL_SUSPECTED",
+   "reference_condition": null,
+   "units": null,
+   "method": null,
+   "rationale": null,
+   "fill_condition": "CLAIM_VALUE: source + method + reference condition + units, or VOID. DESIGN_OR_EXAMPLE: stated rationale for the chosen value, or mark ILLUSTRATIVE.",
+   "reviewer": null,
+   "review_outcome": null,
+   "status": "PROPOSED"
+  }
+ ],
+ "computed_output_files": {
+  "sims/drift_spectrum/results/2026-09-05T0301Z/raw.json": 3500,
+  "sims/ep8_snap_latency/results/2026-08-13T1942Z/metrics.json": 26,
+  "sims/shape_shadow/results/2026-08-13T2109Z/metrics.json": 3,
+  "atlas/exports/basin_topology.json": 2,
+  "experiments/results/EXP-HVD-01/raw.json": 1
+ }
+}
