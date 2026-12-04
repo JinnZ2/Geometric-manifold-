@@ -1,6 +1,6 @@
 # Hypothesis draft: safety drift, alignment repair and parameter-space monitoring
 
-_Regenerated 2026-11-30T17:33:32+00:00 by hypothesis_engine.py — do not hand-edit._
+_Regenerated 2026-12-04T06:28:08+00:00 by hypothesis_engine.py — do not hand-edit._
 
 ## Hypothesis statement
 
@@ -8,7 +8,7 @@ Across corroborated findings, the following claims survived staked testing (beta
 
 > On topic safety drift, alignment repair and parameter-space monitoring, PatternFormer: Learning Multiple Solution Patterns in Reaction--Diffusion Systems reports: Many nonlinear models across physics, chemistry, and biology exhibit multiple solutions for the same parameters, and capturing this entire solution set is essential for understanding pattern-forming systems.
 
-Status: **established** (79 surviving claims)
+Status: **established** (82 surviving claims)
 
 ## Supporting claims
 
@@ -37,6 +37,7 @@ Status: **established** (79 surviving claims)
 - (0.83) On topic safety drift, alignment repair and parameter-space monitoring, On-Policy Morphing into Hybrid Attention Models reports: Hybrid attention models combine full and linear attention to achieve a better quality--efficiency trade-off. — [source](http://arxiv.org/abs/2611.24809v1)
 - (0.83) On topic safety drift, alignment repair and parameter-space monitoring, Non-penetrating World Models reports: We study a new problem of preventing object penetration in interactive video world models. — [source](http://arxiv.org/abs/2611.27963v1)
 - (0.83) On topic safety drift, alignment repair and parameter-space monitoring, Analyzing and Improving FlowMap Distillation of Autoregressive Video Models reports: FlowMap distillation offers a natural route to few-step generative modeling by directly learning a teacher's denoising trajectories. [restricted: narrower scope within safety drift, alignment repair and parameter-space monitoring (run 2026-11-24)] — [source](http://arxiv.org/abs/2611.31164v1)
+- (0.83) On topic safety drift, alignment repair and parameter-space monitoring, Parvulus: A 10M-Scale World Action Model for Robot Manipulation reports: Vision-based robot manipulation increasingly relies on multi-billion parameter models. [restricted: narrower scope within safety drift, alignment repair and parameter-space monitoring (run 2026-11-30)] — [source](http://arxiv.org/abs/2611.37870v1)
 - (0.82) On topic safety drift, alignment repair and parameter-space monitoring, CoIN: A Benchmark of Continual Instruction tuNing for Multimodel Large Language Model reports: Instruction tuning represents a prevalent strategy employed by Multimodal Large Language Models (MLLMs) to align with human instructions and adapt to new tasks. — [source](https://doi.org/10.48550/arXiv.2403.08350)
 - (0.82) On topic safety drift, alignment repair and parameter-space monitoring, CPU-ARC: Agentic Reasoning Caching for on-CPU Reasoning Reuse reports: Large language models reinvent the wheel all the time. — [source](http://arxiv.org/abs/2611.09891v1)
 - (0.80) On topic safety drift, alignment repair and parameter-space monitoring, PatternFormer: Learning Multiple Solution Patterns in Reaction--Diffusion Systems reports: Many nonlinear models across physics, chemistry, and biology exhibit multiple solutions for the same parameters, and capturing this entire solution set is essential for understanding pattern-forming systems. — [source](http://arxiv.org/abs/2608.12286v1)
@@ -87,6 +88,8 @@ Status: **established** (79 surviving claims)
 - (0.80) On topic safety drift, alignment repair and parameter-space monitoring, FairITR: Fairness-Aware Learning of Multicategory Individualized Treatment Rules reports: Individualized treatment rules (ITRs) recommend treatment decisions based on individual characteristics and can improve treatment outcomes beyond traditional one-size-fits-all strategies. — [source](http://arxiv.org/abs/2611.27894v1)
 - (0.80) On topic safety drift, alignment repair and parameter-space monitoring, Habitats: A Framework for Open-Ended Evolution of Agent Objectives reports: Designing what an agent should optimize can be as difficult as optimizing the agent itself. — [source](http://arxiv.org/abs/2611.31160v1)
 - (0.80) On topic safety drift, alignment repair and parameter-space monitoring, RePace: Reasoning about Demonstration Speedup for Faster Vision-Language-Action Policies reports: Since vision-language-action (VLA) policies can inherit the slow pace of human demonstrations, accelerating these demonstrations before fine-tuning can lead to faster VLA policies without an additional speed-selection module at deployment. — [source](http://arxiv.org/abs/2611.34864v1)
+- (0.75) On topic safety drift, alignment repair and parameter-space monitoring, Evaluation and Proposal Repair Safety Culture Maturity Use Safety Model Canvas in Manufacturing Companies reports: PT. — [source](https://doi.org/10.37899/journallamedihealtico.v5i5.1596)
+- (0.75) On topic safety drift, alignment repair and parameter-space monitoring, Spatial But Not Temporal Reward Sparsity Drives Slow Policy Learning reports: A primary difference between reinforcement and supervised learning is that rewards are generally sparse in both space and time: few actions yield high reward (spatial sparsity), and rewards may only be provided after temporally extended sequences of actions (temporal sparsity). — [source](http://arxiv.org/abs/2611.37882v1)
 - (0.71) On topic safety drift, alignment repair and parameter-space monitoring, Long-WAM: Scaling the Context of World-Action Models reports: Real-time robot control demands enough visual history to infer motion and task progress, but processing that history can delay action. — [source](http://arxiv.org/abs/2610.10528v1)
 - (0.67) On topic safety drift, alignment repair and parameter-space monitoring, DynaHarness: A Dynamic Physical Harness for Self-Evolving Robot Agents reports: Pretrained robot policies provide useful action priors, but long-horizon manipulation still requires coordination between semantic reasoning and physical execution. — [source](http://arxiv.org/abs/2609.40306v1)
 - (0.67) On topic safety drift, alignment repair and parameter-space monitoring, RECAST: Learning to Compute the Right Context through Adaptive Evidence Routing reports: Large language models are increasingly applied to tasks grounded in long, heterogeneous information sources. — [source](http://arxiv.org/abs/2610.10507v1)
@@ -105,3 +108,4 @@ Status: **established** (79 surviving claims)
 - [escape-hatch] On topic safety drift, alignment repair and parameter-space monitoring, EmbodiedRSI: Active Continual Robot Learning Through Hypothesis-Guided Co-Evolution repo
 - [escape-hatch] On topic safety drift, alignment repair and parameter-space monitoring, Your Prompt Should Do More: Effects of Retrieval Instructions in Embedding Models report
 - [escape-hatch] On topic safety drift, alignment repair and parameter-space monitoring, VISTA: Steering LLMs with Latent User Values Inferred from a Few Survey Answers reports:
+- [escape-hatch] On topic safety drift, alignment repair and parameter-space monitoring, Evaluating Prompting Strategies for Zero-Shot Multilingual Aspect-Based Sentiment Analys
