@@ -1,6 +1,6 @@
 # Hypothesis draft: model collapse, variance suppression and recursive training
 
-_Regenerated 2026-12-07T17:41:39+00:00 by hypothesis_engine.py — do not hand-edit._
+_Regenerated 2026-12-10T21:30:38+00:00 by hypothesis_engine.py — do not hand-edit._
 
 ## Hypothesis statement
 

@@ -1,6 +1,6 @@
 # Hypothesis draft: Fisher information and thermodynamics of learning
 
-_Regenerated 2026-12-07T17:41:39+00:00 by hypothesis_engine.py — do not hand-edit._
+_Regenerated 2026-12-10T21:30:38+00:00 by hypothesis_engine.py — do not hand-edit._
 
 ## Hypothesis statement
 
@@ -8,7 +8,7 @@ Across corroborated findings, the following claims survived staked testing (beta
 
 > On topic Fisher information and thermodynamics of learning, Satellite Infrastructure Sharing: Orbit-Structured Stochastic Geometry Modeling and Connectivity Analysis in Heterogeneous Satellite Networks reports: This paper develops an analytical framework to evaluate the feasibility and performance of satellite infrastructure sharing among multiple low Earth orbit (LEO) satellite operators.
 
-Status: **established** (21 surviving claims)
+Status: **established** (22 surviving claims)
 
 ## Supporting claims
 
@@ -19,6 +19,7 @@ Status: **established** (21 surviving claims)
 - (0.83) On topic Fisher information and thermodynamics of learning, A gene informed benchmark for BioScoring of pathology foundation models reports: Pathology foundation models are usually compared by their performance on downstream tasks such as classification and retrieval. [restricted: narrower scope within Fisher information and thermodynamics of learning (run 2026-11-30)] — [source](http://arxiv.org/abs/2611.34930v1)
 - (0.80) On topic Fisher information and thermodynamics of learning, Satellite Infrastructure Sharing: Orbit-Structured Stochastic Geometry Modeling and Connectivity Analysis in Heterogeneous Satellite Networks reports: This paper develops an analytical framework to evaluate the feasibility and performance of satellite infrastructure sharing among multiple low Earth orbit (LEO) satellite operators. — [source](http://arxiv.org/abs/2608.12265v1)
 - (0.80) On topic Fisher information and thermodynamics of learning, Learning-to-Transition for Large-scale and High-Order MIMO Detection reports: High-order multiple-input multiple-output (MIMO) detection requires efficient search over a large discrete symbol space while producing reliable soft information for channel decoding. — [source](http://arxiv.org/abs/2608.14511v1)
+- (0.80) On topic Fisher information and thermodynamics of learning, The first tight classification of skew-constacyclic codes over finite fields reports: We parametrize the isometry and equivalence classes of skew constacyclic codes over a finite field by classifying the corresponding classes of their ambient rings, and present algorithms for the parametrizations. — [source](http://arxiv.org/abs/2608.21339v1)
 - (0.80) On topic Fisher information and thermodynamics of learning, Prefix Sliding for efficient test-time scaling reports: Test-time scaling uses extra test-time compute to improve performance, such as letting language models reason longer when solving a problem. — [source](http://arxiv.org/abs/2608.26070v1)
 - (0.80) On topic Fisher information and thermodynamics of learning, Private communication via zero-private-capacity quantum channels reports: Private communication over a noisy quantum channel requires reliable transmission to the receiver and secrecy from the environment. — [source](http://arxiv.org/abs/2609.10520v1)
 - (0.80) On topic Fisher information and thermodynamics of learning, A positive resolution of the gap-entropy conjecture reports: We prove the gap-entropy conjecture for fixed-confidence best-arm identification with independent unit-variance Gaussian arms, means in $[0,1]$, and a unique optimal arm. — [source](http://arxiv.org/abs/2609.10529v1)
@@ -32,7 +33,7 @@ Status: **established** (21 surviving claims)
 - (0.80) On topic Fisher information and thermodynamics of learning, On Evaluating User Simulators for Interactive Agents reports: User simulators offer a scalable way to evaluate interactive agents, but how to assess their quality remains underexplored. [restricted: narrower scope within Fisher information and thermodynamics of learning (run 2026-11-19)] — [source](http://arxiv.org/abs/2611.24892v1)
 - (0.80) On topic Fisher information and thermodynamics of learning, Optimal Linear Regression Without a Variance reports: We study high-probability linear regression in the infinite variance regime, wherecthe regression noise has only a finite conditional $α$-moment $ν$ for some unknown $α\in(1,2)$, and the covariates may only have finite moments up to a given order (e.g., 4th moment). — [source](http://arxiv.org/abs/2611.27983v1)
 - (0.80) On topic Fisher information and thermodynamics of learning, Bound Entanglement with Negative Partial Transpose Exists reports: We show that the Werner state $ρ= (23 I - 3\,\mathrm{SWAP})/1448$ on $\mathbb{C}^8 \otimes \mathbb{C}^8$ has a negative partial transpose and is bound entangled: no LOCC protocol can distill entanglement from any number of copies of $ρ$, and even with separable operations the fidelity of a two-qubit — [source](http://arxiv.org/abs/2611.34921v1)
-- (0.75) On topic Fisher information and thermodynamics of learning, The first tight classification of skew-constacyclic codes over finite fields reports: We parametrize the isometry and equivalence classes of skew constacyclic codes over a finite field by classifying the corresponding classes of their ambient rings, and present algorithms for the parametrizations. — [source](http://arxiv.org/abs/2608.21339v1)
+- (0.75) On topic Fisher information and thermodynamics of learning, Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use reports: Turning generalist vision-language models into native robot-use agents via online reinforcement learning promises to unify reasoning and physical control without demonstrations or bespoke action heads. — [source](http://arxiv.org/abs/2612.15470v1)
 
 ## Contradicted/refuted claims
 
