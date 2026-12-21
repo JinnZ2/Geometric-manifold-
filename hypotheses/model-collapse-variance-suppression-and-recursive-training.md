@@ -1,6 +1,6 @@
 # Hypothesis draft: model collapse, variance suppression and recursive training
 
-_Regenerated 2026-12-17T11:59:50+00:00 by hypothesis_engine.py — do not hand-edit._
+_Regenerated 2026-12-21T13:40:33+00:00 by hypothesis_engine.py — do not hand-edit._
 
 ## Hypothesis statement
 
@@ -61,7 +61,6 @@ Status: **established** (36 surviving claims)
 
 ## Open unknowns
 
-- [escape-hatch] On topic model collapse, variance suppression and recursive training, Optimizing Noise Schedules of Generative Models in High Dimensionss reports: Recent works 
 - [escape-hatch] On topic model collapse, variance suppression and recursive training, User Feedback Provides a Unique Signal that LLMs Can not Detect reports: Harnessing natura
 - [escape-hatch] On topic model collapse, variance suppression and recursive training, Early warning signals of critical transitions in ecosystems: entropy reduction in vegetati
 - [escape-hatch] On topic model collapse, variance suppression and recursive training, Koopman early warning signals for bifurcation and rate-induced tipping reports: Abrupt tra
@@ -71,3 +70,4 @@ Status: **established** (36 surviving claims)
 - [escape-hatch] On topic model collapse, variance suppression and recursive training, Collapse or creativity - Hallucinations in recursive synthetic data generation reports: Ab
 - [escape-hatch] On topic model collapse, variance suppression and recursive training, Early Warning for Catastrophic Infrastructure Collapse: Critical Slowing Down Theory for R
 - [escape-hatch] On topic model collapse, variance suppression and recursive training, Quantifying and Mitigating Model Collapse in Recursive AI Training: A Residual Human Data 
+- [escape-hatch] On topic model collapse, variance suppression and recursive training, Koopman early warning signals for bifurcation and rate-induced tipping reports: Abrupt tra

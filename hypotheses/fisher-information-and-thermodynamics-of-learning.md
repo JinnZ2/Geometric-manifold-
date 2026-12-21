@@ -1,6 +1,6 @@
 # Hypothesis draft: Fisher information and thermodynamics of learning
 
-_Regenerated 2026-12-17T11:59:50+00:00 by hypothesis_engine.py — do not hand-edit._
+_Regenerated 2026-12-21T13:40:33+00:00 by hypothesis_engine.py — do not hand-edit._
 
 ## Hypothesis statement
 
@@ -8,7 +8,7 @@ Across corroborated findings, the following claims survived staked testing (beta
 
 > On topic Fisher information and thermodynamics of learning, Satellite Infrastructure Sharing: Orbit-Structured Stochastic Geometry Modeling and Connectivity Analysis in Heterogeneous Satellite Networks reports: This paper develops an analytical framework to evaluate the feasibility and performance of satellite infrastructure sharing among multiple low Earth orbit (LEO) satellite operators.
 
-Status: **established** (25 surviving claims)
+Status: **established** (27 surviving claims)
 
 ## Supporting claims
 
@@ -36,7 +36,9 @@ Status: **established** (25 surviving claims)
 - (0.80) On topic Fisher information and thermodynamics of learning, Bound Entanglement with Negative Partial Transpose Exists reports: We show that the Werner state $ρ= (23 I - 3\,\mathrm{SWAP})/1448$ on $\mathbb{C}^8 \otimes \mathbb{C}^8$ has a negative partial transpose and is bound entangled: no LOCC protocol can distill entanglement from any number of copies of $ρ$, and even with separable operations the fidelity of a two-qubit — [source](http://arxiv.org/abs/2611.34921v1)
 - (0.80) On topic Fisher information and thermodynamics of learning, Quasipolynomial-size Private Simultaneous Messages, Improved PIR and LDC reports: We prove that every function $f:\{0,1\}^n\to\{0,1\}$ admits a multiparty private simultaneous messages (PSM) protocol in which each party holds a single input bit, with communication and randomness $n^{O(\log n)}$. — [source](http://arxiv.org/abs/2612.15483v1)
 - (0.80) On topic Fisher information and thermodynamics of learning, Proof or Hack? Hacks are Contagious, Intelligence is Less So reports: AI systems are starting to solve scientific problems beyond human reach. — [source](http://arxiv.org/abs/2612.15466v1)
-- (0.75) On topic Fisher information and thermodynamics of learning, Photon-number fluctuations and exact capacity corrections for quantum optical communication reports: Quantum optical channel capacities allow for arbitrarily long transmissions and require reliable decoding, whereas practical links use finite blocks and tolerate a specified decoding error. — [source](http://arxiv.org/abs/2612.18969v1)
+- (0.80) On topic Fisher information and thermodynamics of learning, Photon-number fluctuations and exact capacity corrections for quantum optical communication reports: Quantum optical channel capacities allow for arbitrarily long transmissions and require reliable decoding, whereas practical links use finite blocks and tolerate a specified decoding error. — [source](http://arxiv.org/abs/2612.18969v1)
+- (0.75) On topic Fisher information and thermodynamics of learning, Balancing hierarchical representation and quantization: A performance trade-off in text embeddings reports: Hierarchical text embedding models offer variable-length representations, while quantization reduces numerical precision; both aim to improve computational efficiency. — [source](http://arxiv.org/abs/2611.06859v1)
+- (0.67) On topic Fisher information and thermodynamics of learning, An exponential gap in fixed-block estimates of quantum capacity reports: The quantum capacity of a noisy channel is the largest rate at which it can reliably transmit quantum states. — [source](http://arxiv.org/abs/2612.31349v1)
 
 ## Contradicted/refuted claims
 
