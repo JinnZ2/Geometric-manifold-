@@ -1,6 +1,6 @@
 # Hypothesis draft: model collapse, variance suppression and recursive training
 
-_Regenerated 2026-12-21T13:40:33+00:00 by hypothesis_engine.py — do not hand-edit._
+_Regenerated 2026-12-24T12:54:33+00:00 by hypothesis_engine.py — do not hand-edit._
 
 ## Hypothesis statement
 
@@ -8,7 +8,7 @@ Across corroborated findings, the following claims survived staked testing (beta
 
 > On topic model collapse, variance suppression and recursive training, CollapseTracker: An Empirical Dataset Documenting Progressive Model Collapse Across Recursive Generations of Synthetic Training Data reports: Model collapse-the progressive degradation of model quality when recursively trained on synthetic data-has emerged as a critical concern for the sustainability of AI development.
 
-Status: **established** (36 surviving claims)
+Status: **established** (38 surviving claims)
 
 ## Supporting claims
 
@@ -41,6 +41,8 @@ Status: **established** (36 surviving claims)
 - (0.80) On topic model collapse, variance suppression and recursive training, Blurring the Block Boundaries: Overlapping Block Denoising for Efficient Diffusion Language Models reports: Diffusion Language Models (DLMs) have emerged as effective alternatives to autoregressive models for latency-critical tasks, enabling faster token generation. [restricted: narrower scope within model collapse, variance suppression and recursive training (run 2026-11-12)] — [source](http://arxiv.org/abs/2611.14387v1)
 - (0.80) On topic model collapse, variance suppression and recursive training, Physics-Informed Neural Operator Surrogate for FeNAND Retention Prediction reports: Retention analysis of ferroelectric field-effect transistors (FeFETs) requires repeated, computationally expensive technology computer-aided design (TCAD) simulations. — [source](http://arxiv.org/abs/2612.07765v1)
 - (0.80) On topic model collapse, variance suppression and recursive training, Capacity of dreaming Hopfield dynamics -- an RDT view reports: In [29], Hopfield introduced auto-associative memories and famously predicted that the memory retrieval capacity -- the ratio of the number of reliably stored random binary patterns, $m$, and their length, $n$, $α=\lim_{n\rightarrow\infty}\frac{m}{n}\approx 0.14$. — [source](http://arxiv.org/abs/2612.07754v1)
+- (0.80) On topic model collapse, variance suppression and recursive training, Compact Spatiotemporal Representations via Summary Tokens for Human Intracranial Recordings reports: Intracranial EEG (iEEG) provides high-resolution measurements of human brain activity, but building models that transfer across subjects and tasks is complicated by irregular electrode placement and by downstream tasks that rely on within-channel temporal dynamics and cross-channel population activi — [source](http://arxiv.org/abs/2612.39699v1)
+- (0.80) On topic model collapse, variance suppression and recursive training, Interpretable Speaker Verification via a Structured Speaker World Model reports: Speaker verification (SV) typically compresses an utterance into a discriminative embedding, providing limited access to the speech factors and temporal structure underlying the representation. — [source](http://arxiv.org/abs/2612.39660v1)
 - (0.75) On topic model collapse, variance suppression and recursive training, Critical Slowing Down Theory Gives Precursor Signals for Early Warning of Landslides reports: (no abstract) — [source](https://doi.org/10.2139/ssrn.4127850)
 - (0.71) On topic model collapse, variance suppression and recursive training, Critical slowing down theory provides early warning signals for sandstone failure reports: The critical point of rock mass transition from stable to unstable states is significant for the prevention and control of rock engineering hazards. — [source](https://doi.org/10.3389/feart.2022.934498)
 - (0.71) On topic model collapse, variance suppression and recursive training, Early Warning Signals of the Tipping Point in Strongly Interacting Rydberg Atoms. reports: The identification of tipping points is essential for the prediction of collapses or other sudden changes in complex systems. [restricted: narrower scope within model collapse, variance suppression and recursive training (run 2026-09-03)] — [source](https://doi.org/10.1103/physrevlett.133.243601)

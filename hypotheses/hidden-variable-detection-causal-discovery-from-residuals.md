@@ -1,6 +1,6 @@
 # Hypothesis draft: hidden variable detection / causal discovery from residuals
 
-_Regenerated 2026-12-21T13:40:33+00:00 by hypothesis_engine.py — do not hand-edit._
+_Regenerated 2026-12-24T12:54:33+00:00 by hypothesis_engine.py — do not hand-edit._
 
 ## Hypothesis statement
 
