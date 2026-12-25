@@ -146,7 +146,7 @@ def selftest() -> int:
         fails.append("unrelated strings did not score 0")
     # 2. related, same polarity -> +1
     if eng.corroboration("loss landscape flatness generalization improves",
-                         "flatness of loss landscape improves generalization") != 1:
+                         "we show flatness of loss landscape improves generalization") != 1:
         fails.append("related positive pair did not score +1")
     # 3. related, opposite polarity -> -1
     if eng.corroboration("loss landscape flatness generalization improves",

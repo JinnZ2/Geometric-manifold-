@@ -127,6 +127,9 @@ python scripts/hypothesis_engine.py [--config configs/topics.json] [--dry-run] [
   hypothesis drafts are starting points for human review.
 - Crossref/abstract availability varies; findings without abstracts produce
   thin claims that tend to route to the unknown journal.
+- **An abstract that takes no side casts no vote.** Enough shared words with no
+  supporting or contradicting cue, or as many of one as of the other, used to
+  count as a vote for the claim.
 - **Word-count votes are a hint; only a measurement drops a claim.** Stage 4
   counts marker words in other abstracts. That tally used to feed the pass/fail
   rule: two votes against reset a claim, three resets removed it, and three votes

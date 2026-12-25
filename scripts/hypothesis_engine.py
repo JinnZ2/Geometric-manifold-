@@ -542,10 +542,12 @@ POSITIVE = {"confirm", "demonstrate", "show", "outperform", "improve", "achieve"
 
 
 def corroboration(a: str, b: str) -> int:
-    """Heuristic: +1 corroborate, -1 contradict, 0 unrelated.
+    """Heuristic: +1 corroborate, -1 contradict, 0 unrelated or no side taken.
 
     Keyword overlap establishes relatedness; negation vs. positive cue balance
-    decides direction. Documented heuristic — no LLM in the loop.
+    decides direction. An abstract `b` whose cues are absent or cancel out takes
+    no side, so it casts no vote: shared words alone say what a paper is about,
+    not what it found. Documented heuristic — no LLM in the loop.
     """
     ta, tb = tokenize(a), tokenize(b)
     if not ta or not tb:
@@ -555,6 +557,8 @@ def corroboration(a: str, b: str) -> int:
         return 0
     na = len(tokenize(a) & NEGATION) - len(tokenize(a) & POSITIVE)
     nb = len(tokenize(b) & NEGATION) - len(tokenize(b) & POSITIVE)
+    if nb == 0:
+        return 0
     if (na > 0) != (nb > 0) and abs(na - nb) >= 1:
         return -1
     return 1

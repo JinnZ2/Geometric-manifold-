@@ -261,6 +261,17 @@ def test_corroboration_heuristic():
     assert he.corroboration(pos, unrel) == 0
 
 
+def test_an_abstract_that_takes_no_side_casts_no_vote():
+    """Enough shared words used to count as a vote for the claim on their own."""
+    claim = "We show that calibration improves accuracy on agent benchmarks"
+    neutral = "Calibration accuracy on agent benchmarks"
+    mixed = "Calibration on agent benchmarks: accuracy can improve, however slowly"
+    doubtful_claim = "Calibration does not improve accuracy on agent benchmarks, unable to help"
+    assert he.corroboration(claim, neutral) == 0
+    assert he.corroboration(claim, mixed) == 0  # one cue each way
+    assert he.corroboration(doubtful_claim, neutral) == 0  # used to be a vote against
+
+
 def test_full_dry_run_main(topics, workspace, monkeypatch):
     cfg = workspace / "topics.json"
     cfg.write_text(json.dumps({"topics": topics}))
