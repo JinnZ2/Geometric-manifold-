@@ -32,10 +32,11 @@ grounding rather than calling into it. The design is ported from the sibling
    |              else ------------> DependencyTree (stake)
                         v
    | 4. TEST    cross-source corroboration/contradiction heuristics
-   |            pass -> conf +0.1, fail -> conf -0.2
+   |            word-count votes for/against, recounted from the log each run
+   |            a hint only; the claim's status stays "untested"
    |            persist data/claim_tree.json (reload next run)
                         v
-   | 5. MODIFY  failed claims -> reformulate() (narrowed scope)
+   | 5. MODIFY  claims a measurement falsified -> reformulate() (narrowed scope)
    |            reformulation_count >= 3 -> ESCAPE HATCH -> unknown journal
                         v
    | 6. HIDDEN  residual = |beta_confidence - 0.5| per topic
@@ -52,8 +53,8 @@ grounding rather than calling into it. The design is ported from the sibling
 | Stage | Concept |
 |---|---|
 | 3. claim | **Claim staking** — every finding becomes a `Claim` with an explicit falsification condition, scope, and reference class before entering the tree. Same posture as `docs/theoretical_notes/CLAIM_TABLE.fab.json`: assertions are worthless, staked claims are not. |
-| 4. test | **Falsification-first testing** — with no world available, the engine uses cross-source verification as the test oracle: independent corroboration raises confidence, contradiction lowers it. |
-| 5. modify | **Escape hatches** — failed claims are `reformulate()`d with narrower scope; at 3 reformulations the claim exits the tree into the unknown journal rather than being infinitely patched. |
+| 4. test | **Word-count votes** — with no world available, the engine reads other abstracts: wording that leans for a claim raises its `beta_confidence`, wording that leans against lowers it. A vote is a hint (`Claim.vote`), not a test, and never changes `Claim.status`. |
+| 5. modify | **Escape hatches** — claims that measurements falsified are `reformulate()`d with narrower scope; at 3 reformulations the claim exits the tree into the unknown journal rather than being infinitely patched. |
 | 3/5 | **Unknown journal** — unfalsifiable or escape-hatched content is preserved, flagged, never silently deleted. |
 | 6. hidden | **Hidden-node detection (currently non-functional — see below)** — residual series are correlated against exogenous candidate series; triggers on mean|residual| ≥ 0.1 and |r| > 0.5. This is the literature-side analogue of the drift monitors in `repair/monitors.py`. |
 | 2. log | **Episodic memory** — findings are appended to a persistent memory index (`data/episodic_memory.json`). |
@@ -110,7 +111,8 @@ python scripts/hypothesis_engine.py [--config configs/topics.json] [--dry-run] [
   `chore(engine): weekly research digest <date>`.
 - **Issue on new hypotheses:** if `data/engine_report.md` contains the marker
   `NEW HYPOTHESIS` (≥3 surviving claims on a topic), the workflow opens an
-  issue with the report body.
+  issue with the report body. "Surviving" means measured, so this stays silent
+  until something records measurements.
 
 ## Limitations
 
@@ -121,9 +123,22 @@ python scripts/hypothesis_engine.py [--config configs/topics.json] [--dry-run] [
 - **No LLM in the loop** — fully deterministic; quality is bounded by keyword
   overlap, negation heuristics, and shallow numeric extraction.
 - **Cross-source "testing" is weak evidence** — corroboration is not
-  replication; hypothesis drafts are starting points for human review.
+  replication, and it is recorded as votes rather than tests (below);
+  hypothesis drafts are starting points for human review.
 - Crossref/abstract availability varies; findings without abstracts produce
   thin claims that tend to route to the unknown journal.
+- **Word-count votes are a hint; only a measurement drops a claim.** Stage 4
+  counts marker words in other abstracts. That tally used to feed the pass/fail
+  rule: two votes against reset a claim, three resets removed it, and three votes
+  for (or `beta_confidence >= 0.7`) called it surviving, with nothing measured.
+  `Claim.passed` / `failed` now hold votes only, `measured_passed` /
+  `measured_failed` hold outcomes of the claim's own falsification condition
+  (`Claim.evaluate`), and `status` reads the second pair alone. No stage measures
+  anything yet, so every claim reads as untested. Votes are recounted from the
+  whole findings log on each run, so a finding counts once per claim; tallies
+  saved by earlier versions counted it again on every run, and the first recount
+  replaces them. The gaps this answers are written up in
+  `experiments/engine-evidence-audit.md` (ENG-G2, ENG-G5).
 
 
 ## Known defect: the hidden-variable stage has no valid exogenous candidate
