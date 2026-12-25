@@ -76,13 +76,108 @@ def test_reformulation_escape_hatch(workspace):
                      scope={"topic": "t"})
     tree.add_claim(claim)
     for i in range(3):
-        claim.failed = 3  # force falsified
+        for _ in range(3):
+            claim.evaluate(False)  # measured failures, not word-count votes
         stats = he.stage_modify(tree, unknown, reform)
     assert stats["escape_hatched"] == 1
     assert claim.reformulation_count == 3
     assert claim.id not in tree.claims
     rows = he.read_jsonl(unknown)
     assert rows[-1]["flag"] == "escape-hatch"
+
+
+VOTE_TOPIC = "calibration and falsifiability of LLM agents"
+VOTE_SUBJECT = "gated intent estimation lowers handover latency for robots"
+
+
+def _voted_claim(tree, against=0, in_favour=0, title="A Paper"):
+    """Stake one claim and let `stage_test` read abstracts that lean on it."""
+    claim = tree.add_claim(he.Claim(
+        text=f"On topic {VOTE_TOPIC}, {title} reports: {VOTE_SUBJECT}.",
+        falsification="replication contradicts", scope={"topic": VOTE_TOPIC}))
+    leaning = [("against", f"{VOTE_SUBJECT} fails", against),
+               ("for", f"We confirm {VOTE_SUBJECT}", in_favour)]
+    rows = [{"topic": VOTE_TOPIC, "hash": f"{lean}{i}", "title": "", "abstract": text}
+            for lean, text, count in leaning for i in range(count)]
+    he.stage_test(tree, rows)
+    assert (claim.passed, claim.failed) == (in_favour, against)
+    return claim, rows
+
+
+def test_word_count_votes_cannot_drop_a_claim(workspace):
+    """Two abstracts leaning against a claim used to reset it, and three resets
+    removed it, with nothing measured."""
+    unknown = workspace / "data" / "unknown_journal.jsonl"
+    reform = workspace / "data" / "reformulations.jsonl"
+    tree = he.DependencyTree()
+    claim, rows = _voted_claim(tree, against=12)
+    text = claim.text
+    for _ in range(4):
+        assert he.stage_modify(tree, unknown, reform) == {
+            "reformulated": 0, "escape_hatched": 0}
+        he.stage_test(tree, rows)
+    assert claim.id in tree.claims
+    assert claim.status == "untested"
+    assert claim.text == text and claim.reformulation_count == 0
+    assert claim.beta_confidence < 0.1  # the hint is kept
+    assert not unknown.exists() and not reform.exists()
+
+
+def test_word_count_votes_cannot_confirm_a_claim_either(workspace, topics):
+    tree = he.DependencyTree()
+    for n in range(3):
+        claim, _ = _voted_claim(tree, in_favour=5, title=f"Paper {n}")
+        assert claim.beta_confidence >= 0.7  # this alone used to read as surviving
+        assert claim.status == "untested"
+    result = he.stage_consolidate(tree, topics, workspace / "u.jsonl",
+                                  workspace / "h.jsonl", workspace / "hypotheses")
+    assert result["new_hypotheses"] == []
+    body = (workspace / "hypotheses" / f"{he.slugify(VOTE_TOPIC)}.md").read_text()
+    supporting = body.split("## Supporting claims", 1)[1].split("\n## ", 1)[0]
+    untested = body.split("## Untested claims", 1)[1].split("\n## ", 1)[0]
+    assert "Paper 0" not in supporting and "Paper 0" in untested
+    assert "votes: 5 for / 0 against" in untested
+
+
+def test_a_finding_votes_once_however_many_runs_read_it():
+    tree = he.DependencyTree()
+    claim, rows = _voted_claim(tree, against=1, in_favour=2)
+    for _ in range(5):
+        he.stage_test(tree, rows)
+    assert (claim.passed, claim.failed) == (2, 1)
+
+
+def test_a_measurement_decides_against_any_number_of_votes(workspace):
+    tree = he.DependencyTree()
+    claim, _ = _voted_claim(tree, in_favour=9)
+    claim.evaluate(False)
+    assert claim.status == "active"
+    result = he.stage_consolidate(tree, [], workspace / "u.jsonl",
+                                  workspace / "h.jsonl", workspace / "hypotheses")
+    assert result["hypothesis_files"] == 1
+    body = (workspace / "hypotheses" / f"{he.slugify(VOTE_TOPIC)}.md").read_text()
+    assert "measured: 0 held / 1 failed" in body
+    claim.evaluate(False)
+    claim.evaluate(False)
+    assert (claim.measured_passed, claim.measured_failed) == (0, 3)
+    assert claim.passed == 9  # evaluate() casts no vote
+    assert claim.status == "falsified"
+
+
+def test_a_tree_saved_before_the_split_loads_its_tallies_as_votes(tmp_path):
+    path = tmp_path / "claim_tree.json"
+    path.write_text(json.dumps({"claims": [
+        {"id": "old", "text": "a", "falsification": "f", "passed": 4, "failed": 1,
+         "scope": {"topic": "t"}, "beta_confidence": 0.71, "status": "survived"}]}))
+    tree = he.load_tree(path)
+    claim = tree.claims["old"]
+    assert (claim.passed, claim.failed) == (4, 1)
+    assert claim.status == "untested"
+    claim.evaluate(True)
+    he.save_tree(tree, path)
+    again = he.load_tree(path).claims["old"]
+    assert (again.measured_passed, again.measured_failed) == (1, 0)
+    assert again.status == "active"
 
 
 def test_hidden_scan_does_not_fire_without_a_valid_exogenous_series(workspace):
@@ -134,7 +229,7 @@ def test_consolidation_writes_hypothesis_md(topics, workspace):
     assert files and result["hypothesis_files"] == len(files)
     body = files[0].read_text()
     for section in ("## Supporting claims", "## Contradicted/refuted claims",
-                    "## Hidden-variable suspects", "## Open unknowns"):
+                    "## Untested claims", "## Hidden-variable suspects", "## Open unknowns"):
         assert section in body
 
 
@@ -164,6 +259,17 @@ def test_corroboration_heuristic():
     assert he.corroboration(pos, cor) == 1
     assert he.corroboration(pos, con) == -1
     assert he.corroboration(pos, unrel) == 0
+
+
+def test_an_abstract_that_takes_no_side_casts_no_vote():
+    """Enough shared words used to count as a vote for the claim on their own."""
+    claim = "We show that calibration improves accuracy on agent benchmarks"
+    neutral = "Calibration accuracy on agent benchmarks"
+    mixed = "Calibration on agent benchmarks: accuracy can improve, however slowly"
+    doubtful_claim = "Calibration does not improve accuracy on agent benchmarks, unable to help"
+    assert he.corroboration(claim, neutral) == 0
+    assert he.corroboration(claim, mixed) == 0  # one cue each way
+    assert he.corroboration(doubtful_claim, neutral) == 0  # used to be a vote against
 
 
 def test_full_dry_run_main(topics, workspace, monkeypatch):
@@ -226,7 +332,7 @@ def test_new_hypothesis_marker_fires_once_not_every_run(topics, workspace):
     tree = he.DependencyTree()
     for i in range(4):
         tree.add_claim(he.Claim(text=f"survivor {i}", falsification="f",
-                                passed=5, failed=0, scope={"topic": topics[0]["name"]}))
+                                measured_passed=5, scope={"topic": topics[0]["name"]}))
 
     first = he.stage_consolidate(tree, topics, unknown, hidden,
                                  workspace / "hypotheses", announced)

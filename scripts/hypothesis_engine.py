@@ -6,8 +6,9 @@ Stages (orchestrated by main()):
     2. log                — deduplicate and append to data/findings_log.jsonl + episodic memory.
     3. claim              — distill findings into Claim objects; route unfalsifiable to
                             data/unknown_journal.jsonl, stake the rest in a DependencyTree.
-    4. test               — cross-source verification (corroboration/contradiction heuristics).
-    5. modify claim       — reformulate failed claims; escape-hatch (>=3) -> unknown journal.
+    4. test               — word-count votes from other abstracts: a hint, never a test outcome.
+    5. modify claim       — reformulate claims a measurement falsified; escape-hatch (>=3)
+                            -> unknown journal.
     6. hidden variables   — HND-style scan for exogenous series correlated with residuals.
     7. consolidate        — regenerate hypotheses/<topic>.md and data/engine_report.md.
 
@@ -32,6 +33,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -56,7 +58,18 @@ def classify_falsifiability(text: str) -> str:
 
 @dataclass
 class Claim:
-    """A staked claim with a falsification condition and a test record."""
+    """A staked claim with a falsification condition and two separate tallies.
+
+    `passed` / `failed` hold stage 4's word-count votes: how many other abstracts
+    lean for or against the claim. `vote` writes them. They set `beta_confidence`
+    and never decide `status`. The names are the ones the saved tree has always
+    used, so old rows load unchanged.
+
+    `measured_passed` / `measured_failed` hold outcomes of the claim's own
+    falsification condition. `evaluate` writes them, and only they move `status`;
+    a claim without any is "untested", whatever its votes say. No stage of the
+    engine measures anything yet.
+    """
     text: str
     falsification: str
     confidence: float = 0.5
@@ -69,6 +82,8 @@ class Claim:
     id: str = ""
     source_url: str = ""
     status_override: str = ""
+    measured_passed: int = 0
+    measured_failed: int = 0
 
     def __post_init__(self) -> None:
         if not self.id:
@@ -82,23 +97,39 @@ class Claim:
     def status(self) -> str:
         if self.status_override:
             return self.status_override
-        if self.failed >= 3:
+        if not self.measured:
+            return "untested"
+        if self.measured_failed >= 3:
             return "falsified"
-        if self.passed >= 3:
+        if self.measured_passed >= 3:
             return "survived"
         return "active"
 
-    def evaluate(self, outcome: bool) -> None:
-        if outcome:
+    @property
+    def measured(self) -> bool:
+        return self.measured_passed + self.measured_failed > 0
+
+    def vote(self, leans_for: bool) -> None:
+        """Count one word-count vote: a hint, never a test outcome."""
+        if leans_for:
             self.passed += 1
-            self.confidence = min(1.0, self.confidence + 0.1)
         else:
             self.failed += 1
+
+    def evaluate(self, outcome: bool) -> None:
+        """Record one measured outcome of the falsification condition."""
+        if outcome:
+            self.measured_passed += 1
+            self.confidence = min(1.0, self.confidence + 0.1)
+        else:
+            self.measured_failed += 1
             self.confidence = max(0.0, self.confidence - 0.2)
 
     def reformulate(self, restricting_condition: str) -> None:
         self.passed = 0
         self.failed = 0
+        self.measured_passed = 0
+        self.measured_failed = 0
         self.confidence = 0.5
         self.reformulation_count += 1
         self.text = f"{self.text} [restricted: {restricting_condition}]"
@@ -300,11 +331,12 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:60]
 
 
-def tokenize(text: str) -> set[str]:
+@lru_cache(maxsize=None)  # stage 4 reads the same abstracts once per claim
+def tokenize(text: str) -> frozenset[str]:
     stop = {"the", "a", "an", "of", "and", "or", "to", "in", "on", "for", "with",
             "we", "is", "are", "that", "this", "by", "as", "at", "from", "it"}
-    return {t for t in re.findall(r"[a-z0-9]+", text.lower())
-            if len(t) > 2 and t not in stop}
+    return frozenset(t for t in re.findall(r"[a-z0-9]+", text.lower())
+                     if len(t) > 2 and t not in stop)
 
 
 def first_sentence(text: str, max_len: int = 300) -> str:
@@ -500,7 +532,7 @@ def stage_claim(new_findings: list[Finding], tree: DependencyTree,
 
 
 # --------------------------------------------------------------------------
-# Stage 4: test (cross-source verification)
+# Stage 4: test (word-count votes from other abstracts)
 # --------------------------------------------------------------------------
 
 NEGATION = {"not", "no", "never", "fails", "fail", "contradict", "refute", "however",
@@ -510,10 +542,12 @@ POSITIVE = {"confirm", "demonstrate", "show", "outperform", "improve", "achieve"
 
 
 def corroboration(a: str, b: str) -> int:
-    """Heuristic: +1 corroborate, -1 contradict, 0 unrelated.
+    """Heuristic: +1 corroborate, -1 contradict, 0 unrelated or no side taken.
 
     Keyword overlap establishes relatedness; negation vs. positive cue balance
-    decides direction. Documented heuristic — no LLM in the loop.
+    decides direction. An abstract `b` whose cues are absent or cancel out takes
+    no side, so it casts no vote: shared words alone say what a paper is about,
+    not what it found. Documented heuristic — no LLM in the loop.
     """
     ta, tb = tokenize(a), tokenize(b)
     if not ta or not tb:
@@ -523,36 +557,42 @@ def corroboration(a: str, b: str) -> int:
         return 0
     na = len(tokenize(a) & NEGATION) - len(tokenize(a) & POSITIVE)
     nb = len(tokenize(b) & NEGATION) - len(tokenize(b) & POSITIVE)
+    if nb == 0:
+        return 0
     if (na > 0) != (nb > 0) and abs(na - nb) >= 1:
         return -1
     return 1
 
 
 def stage_test(tree: DependencyTree, all_findings: list[dict[str, Any]]) -> dict[str, int]:
-    """Test claims by cross-source verification against logged findings."""
-    stats = {"pass": 0, "fail": 0, "untested": 0}
+    """Count word-count votes on every claim from the other logged findings.
+
+    A vote says how another abstract's wording leans. It is a hint about where to
+    look, not a test of the falsification condition, so it goes in through
+    `Claim.vote` and cannot change a claim's status.
+
+    The tally is a recount of the whole log, not a running total: each finding
+    votes at most once per claim however many runs read it. Tallies saved by
+    earlier versions counted the same finding again on every run; the first
+    recount replaces them.
+    """
+    stats = {"votes_for": 0, "votes_against": 0, "claims_without_votes": 0}
     by_topic: dict[str, list[dict[str, Any]]] = {}
     for row in all_findings:
         by_topic.setdefault(row.get("topic", ""), []).append(row)
     for claim in tree.claims.values():
-        if claim.status in ("falsified", "survived"):
-            continue
-        tested = False
+        claim.passed = claim.failed = 0
         for row in by_topic.get(claim.scope.get("topic", ""), []):
             if row.get("hash") == claim.id:
                 continue  # skip self
             verdict = corroboration(
                 claim.text, f"{row.get('title','')} {row.get('abstract','')}")
-            if verdict > 0:
-                claim.evaluate(True)
-                stats["pass"] += 1
-                tested = True
-            elif verdict < 0:
-                claim.evaluate(False)
-                stats["fail"] += 1
-                tested = True
-        if not tested:
-            stats["untested"] += 1
+            if verdict:
+                claim.vote(verdict > 0)
+        stats["votes_for"] += claim.passed
+        stats["votes_against"] += claim.failed
+        if not claim.passed + claim.failed:
+            stats["claims_without_votes"] += 1
     tree.propagate_confidence()
     return stats
 
@@ -563,13 +603,18 @@ def stage_test(tree: DependencyTree, all_findings: list[dict[str, Any]]) -> dict
 
 def stage_modify(tree: DependencyTree, unknown_path: Path,
                  reform_log: Path) -> dict[str, int]:
-    """Reformulate failed claims; escape-hatch (>=3 reformulations) to unknown journal."""
+    """Reformulate falsified claims; escape-hatch (>=3 reformulations) to unknown journal.
+
+    "Falsified" means measured (see `Claim.status`). Word-count votes used to
+    trigger this stage: two abstracts leaning against a claim reset it, and three
+    resets dropped it, with nothing ever measured.
+    """
     stats = {"reformulated": 0, "escape_hatched": 0}
     to_remove: list[str] = []
     unknowns: list[dict[str, Any]] = []
     reforms: list[dict[str, Any]] = []
     for claim in tree.claims.values():
-        if claim.failed >= 2 or claim.status == "falsified":
+        if claim.status == "falsified":
             condition = f"narrower scope within {claim.scope.get('topic','?')} (run {now_iso()[:10]})"
             claim.reformulate(condition)
             reforms.append({"id": claim.id, "count": claim.reformulation_count,
@@ -681,8 +726,10 @@ def stage_consolidate(tree: DependencyTree, topics: list[dict[str, Any]],
             announced = set()
     for topic in {t["name"] for t in topics} | set(by_topic):
         claims = by_topic.get(topic, [])
-        surviving = [c for c in claims if c.status == "survived" or c.beta_confidence >= 0.7]
+        surviving = [c for c in claims if c.status == "survived"]
         refuted = [c for c in claims if c.status == "falsified"]
+        undecided = [c for c in claims if c.status == "active"]
+        untested = [c for c in claims if c.status == "untested"]
         suspects = [h for h in hidden if h.get("topic") == topic][-5:]
         open_unknowns = [u for u in unknowns if u.get("topic") == topic][-10:]
         if not surviving and not claims:
@@ -692,8 +739,8 @@ def stage_consolidate(tree: DependencyTree, topics: list[dict[str, Any]],
                  f"_Regenerated {now_iso()} by hypothesis_engine.py — do not hand-edit._", ""]
         if surviving:
             lines += ["## Hypothesis statement", ""]
-            lines.append("Across corroborated findings, the following claims survived "
-                         "staked testing (beta_confidence >= 0.7 or status=survived):")
+            lines.append("The following claims survived measurement of their own "
+                         "falsification condition (status=survived):")
             lines.append("")
             lines.append("> " + surviving[0].text)
             lines.append("")
@@ -714,11 +761,28 @@ def stage_consolidate(tree: DependencyTree, topics: list[dict[str, Any]],
             lines.append("")
         lines += ["## Supporting claims", ""]
         for c in sorted(surviving, key=lambda c: -c.beta_confidence):
-            lines.append(f"- ({c.beta_confidence:.2f}) {c.text} — [source]({c.source_url})")
+            lines.append(f"- (measured: {c.measured_passed} held / {c.measured_failed} "
+                         f"failed) {c.text} — [source]({c.source_url})")
+        if not surviving:
+            lines.append("- (none)")
         lines += ["", "## Contradicted/refuted claims", ""]
         for c in refuted:
-            lines.append(f"- ({c.beta_confidence:.2f}) {c.text} — falsified {c.failed}x")
+            lines.append(f"- {c.text} — falsified {c.measured_failed}x")
         if not refuted:
+            lines.append("- (none)")
+        if undecided:
+            lines += ["", "## Measured, not yet decided", ""]
+        for c in undecided:
+            lines.append(f"- (measured: {c.measured_passed} held / {c.measured_failed} "
+                         f"failed) {c.text} — [source]({c.source_url})")
+        lines += ["", "## Untested claims", "",
+                  "Nothing here has been measured. The votes count supporting and "
+                  "contradicting words in other abstracts; they order this list and "
+                  "never change a claim's status.", ""]
+        for c in sorted(untested, key=lambda c: -c.beta_confidence):
+            lines.append(f"- (votes: {c.passed} for / {c.failed} against) {c.text} — "
+                         f"[source]({c.source_url})")
+        if not untested:
             lines.append("- (none)")
         lines += ["", "## Hidden-variable suspects", ""]
         for h in suspects:
@@ -870,7 +934,8 @@ def main(argv: list[str] | None = None) -> int:
         "cross_domain_candidates": len(cross),
         "claims_from_superseded_config": stale,
         "claims_predating_provenance": unstamped,
-        **{f"test_{k}": v for k, v in test_stats.items()},
+        **test_stats,
+        "claims_measured": sum(1 for c in tree.claims.values() if c.measured),
         **{f"modify_{k}": v for k, v in mod_stats.items()},
         "hidden_variable_suggestions": suggestions,
         "hypothesis_files": cons["hypothesis_files"],
