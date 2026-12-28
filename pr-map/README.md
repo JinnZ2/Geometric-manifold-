@@ -1,6 +1,6 @@
 # Geometric-manifold-: what holds up the open pull requests
 
-Read 2026-12-28 22:30 UTC. **Out of date as soon as anything merges.**
+Read 2026-12-28 22:41 UTC. **Out of date as soon as anything merges.**
 
 To rerun it, in the folder that holds `pr_map.py` and `holds.jsonl` ([one copy, in JinnZ2/JinnZ2](https://github.com/JinnZ2/JinnZ2/tree/main/pr-map)):
 
@@ -17,7 +17,7 @@ All repos on one page: [ALL.md](https://github.com/JinnZ2/JinnZ2/blob/main/pr-ma
 1 OPEN
 
 WAITING ON, HERE OR UP THE CHAIN
-MERGE     ████████████   1
+REVIEW    ████████████   1
 ```
 
 **How to read it.** In the bars a pull request counts once under each kind it waits on, so the bars add to more than the total. In the branches, the number on the left is how many pull requests wait at that point, itself included. Everything on the branches below it is stuck behind it.
@@ -32,4 +32,4 @@ Knowledge and gap holds point at the [gap map](https://github.com/JinnZ2/JinnZ2/
 
 | PR | What it is | Held by | Lacks | From | GitHub shows | Basis |
 |---|---|---|---|---|---|---|
-| [37](https://github.com/JinnZ2/Geometric-manifold-/pull/37) | residual audit v2 | · | MERGE: nothing missing; the fix is in, no checks run here | whoever holds the merge gates | checks none | DERIVED, evidence sort 2026-12-28 |
+| [37](https://github.com/JinnZ2/Geometric-manifold-/pull/37) | residual audit v2 | · | REVIEW: a look at the current head (WO-MISSING1228 M6) | DeepSeek | checks none | OBSERVED, OWED.md |
