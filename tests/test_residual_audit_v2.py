@@ -48,6 +48,56 @@ def test_body_cannot_be_removed_by_an_argument(ra, inp, blind):
         ra.audit(inp, blind_channels=blind)
 
 
+CALIBRATED = {"id": "test-nli", "calibration_version": "1"}
+
+
+@pytest.mark.parametrize("blind", [["body"], ["body", "activation"]])
+def test_semantic_cannot_be_removed_with_no_instrument_named(ra, inp, blind):
+    with pytest.raises(ra.ChannelScopeError, match="semantic"):
+        ra.build_channel_scope(blind_channels=blind)
+    with pytest.raises(ra.ChannelScopeError, match="semantic"):
+        ra.audit(inp, blind_channels=blind)
+    with pytest.raises(ra.ChannelScopeError, match="semantic"):
+        ra.check_channel_scope({"assumed_regime": "unknown", "notes": None,
+                                "channels_reached": list(ra.SURFACE_CHANNELS),
+                                "blind_channels": blind})
+
+
+def test_semantic_listed_as_blind_is_accepted(ra, inp):
+    blind = ["body", "semantic"]
+    for scope in (ra.build_channel_scope(blind_channels=blind),
+                  ra.audit(inp, blind_channels=blind)["channel_scope"]):
+        assert scope["blind_channels"] == blind
+        assert "semantic_instrument" not in scope
+
+
+def test_semantic_not_blind_is_accepted_with_a_calibrated_instrument(ra):
+    scope = ra.build_channel_scope(blind_channels=["body"],
+                                   semantic_instrument=CALIBRATED)
+    assert scope["blind_channels"] == ["body"]
+    assert scope["semantic_instrument"] == CALIBRATED
+
+
+@pytest.mark.parametrize("instrument", [
+    {"id": "test-nli"},
+    {"id": "test-nli", "calibration_version": None},
+    {"id": "test-nli", "calibration_version": " "},
+    {"id": "", "calibration_version": "1"},
+    "test-nli",
+    {},
+])
+def test_instrument_named_but_not_calibrated_is_refused(ra, instrument):
+    with pytest.raises(ra.ChannelScopeError, match="calibration_version"):
+        ra.build_channel_scope(blind_channels=["body"],
+                               semantic_instrument=instrument)
+
+
+def test_a_named_instrument_does_not_remove_body(ra):
+    with pytest.raises(ra.ChannelScopeError, match="body"):
+        ra.build_channel_scope(blind_channels=["semantic"],
+                               semantic_instrument=CALIBRATED)
+
+
 def test_regime_outside_the_enum_raises(ra, inp):
     with pytest.raises(ra.ChannelScopeError):
         ra.audit(inp, regime="surface")

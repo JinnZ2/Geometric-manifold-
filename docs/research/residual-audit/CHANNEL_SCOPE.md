@@ -84,3 +84,29 @@ carrier regime can give false assurance". The rules themselves are the owner's o
 `channels_reached` naming what that function reads rather than the ladder channels of §1.
 §4's own target, the residual-audit `audit()` / `selftest()` / `compare()`, is still
 unbuilt. The §3 backfill has not been run.
+
+## Addition 2026-12-28 (dated append; the text above is unchanged)
+
+Sha256 of this file before the addition: `be6ecc7dc2fbdac125e9840616b3004771010f88e532f48f9d8e5a7a6efb2fb6`.
+
+(a) §4's own target is built (OBSERVED). Item (c) of the 2026-11-20 addition calls it
+"still unbuilt"; that was the state when it was written. It is in `residual_audit_v2.py`,
+beside `residual_audit.py`, which is unchanged. The §3 backfill has still not been run.
+
+(b) Invariant 2 of §2 is enforced there (OBSERVED). `check_channel_scope()` refuses a scope
+whose `blind_channels` lacks `semantic`, unless the scope carries one more subfield, present
+only when an instrument is named:
+
+```json
+"semantic_instrument": {"id": "<instrument>", "calibration_version": "<version>"}
+```
+
+Both values must be non-empty strings; an instrument named without a calibration version is
+refused. The subfield name and its two keys are PROPOSED: invariant 2 asks for the identity
+and calibration version, not for a shape.
+
+(c) Limits. The check reads the reference; it does not test that the instrument ran or that
+its calibration holds. `ra.nli` is not built, so `audit()` in `residual_audit_v2.py` takes no
+instrument and always lists `semantic` as blind. Whether a named semantic instrument should
+also add `semantic` to `channels_reached` (defined in §1 by what the ladder can affect) is
+OPEN.

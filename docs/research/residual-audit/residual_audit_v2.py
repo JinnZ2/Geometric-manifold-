@@ -391,6 +391,12 @@ REGIMES_OUT_OF_REACH = ("init_dependent_body", "conditional_body", "mixed")
 # arXiv 2606.22019, abstract read): "an audit used outside its carrier regime
 # can give false assurance".
 UNRECORDED_REGIME = "unrecorded"         # old records carry no channel_scope
+SCOPE_KEYS = {"assumed_regime", "channels_reached", "blind_channels", "notes"}
+# [CHOICE] invariant 2 asks for the semantic instrument's "identity and
+# calibration version" on the record; the field name and its two keys are
+# chosen here. Present only when an instrument is named. This checks that the
+# reference is there, not that the instrument ran or that its calibration holds.
+INSTRUMENT_KEYS = ("id", "calibration_version")
 
 
 class ChannelScopeError(ValueError):
@@ -398,23 +404,37 @@ class ChannelScopeError(ValueError):
 
 
 def check_channel_scope(scope: dict) -> None:
-    if set(scope) != {"assumed_regime", "channels_reached", "blind_channels",
-                      "notes"}:
+    if set(scope) - {"semantic_instrument"} != SCOPE_KEYS:
         raise ChannelScopeError("channel_scope must hold assumed_regime, "
-                                "channels_reached, blind_channels, notes")
+                                "channels_reached, blind_channels, notes "
+                                "(and semantic_instrument when one is named)")
     if scope["assumed_regime"] not in REGIMES:
         raise ChannelScopeError(
             f"assumed_regime {scope['assumed_regime']!r} is not in the enum")
     if "body" not in scope["blind_channels"]:
         raise ChannelScopeError('"body" must be in blind_channels')
+    if "semantic_instrument" in scope:
+        inst = scope["semantic_instrument"]
+        if (not isinstance(inst, dict) or set(inst) != set(INSTRUMENT_KEYS)
+                or not all(isinstance(v, str) and v.strip()
+                           for v in inst.values())):
+            raise ChannelScopeError(
+                "semantic_instrument must name its id and its "
+                "calibration_version; an uncalibrated instrument does not count")
+    elif "semantic" not in scope["blind_channels"]:
+        raise ChannelScopeError(
+            '"semantic" must be in blind_channels unless a calibrated '
+            "semantic_instrument is named")
     if set(scope["channels_reached"]) & set(scope["blind_channels"]):
         raise ChannelScopeError("a channel cannot be both reached and blind")
     assert "body" in scope["blind_channels"]
 
 
 def build_channel_scope(regime: str = "unknown", blind_channels=None,
-                        notes=None) -> dict:
-    """`blind_channels` may add channels; a list without "body" raises."""
+                        notes=None, semantic_instrument=None) -> dict:
+    """`blind_channels` may add channels; a list without "body" raises, and so
+    does one without "semantic" unless `semantic_instrument` gives the id and
+    calibration_version of the instrument that ran."""
     if regime not in REGIMES:
         raise ChannelScopeError(
             f"assumed_regime {regime!r} is not one of {', '.join(REGIMES)}")
@@ -426,12 +446,16 @@ def build_channel_scope(regime: str = "unknown", blind_channels=None,
     scope = {"assumed_regime": regime,
              "channels_reached": list(SURFACE_CHANNELS),
              "blind_channels": blind, "notes": notes}
+    if semantic_instrument is not None:
+        scope["semantic_instrument"] = semantic_instrument
     check_channel_scope(scope)
     return scope
 
 
 def audit(inp: dict, regime: str = "unknown", blind_channels=None,
           scope_notes=None) -> dict:
+    # No semantic instrument runs in here, so none can be named: a
+    # blind_channels list without "semantic" always raises.
     scope = build_channel_scope(regime, blind_channels, scope_notes)   # V2
     if regime in REGIMES_OUT_OF_REACH:                                 # V2
         # [CHOICE] shape of a VOID record: nothing is measured or scored.
@@ -945,6 +969,18 @@ def selftest() -> int:
     _check("P-a body removed by an argument is rejected",
            _raises(lambda: audit(inp, blind_channels=["semantic"]))
            and _raises(lambda: audit(inp, blind_channels=[])), failures)
+    calibrated = {"id": "test-nli", "calibration_version": "1"}
+    _check("P-d semantic removed with no instrument named is rejected",
+           _raises(lambda: build_channel_scope(blind_channels=["body"]))
+           and _raises(lambda: audit(inp, blind_channels=["body"])), failures)
+    _check("P-d semantic removed with an uncalibrated instrument is rejected",
+           _raises(lambda: build_channel_scope(
+               blind_channels=["body"],
+               semantic_instrument={"id": "test-nli"})), failures)
+    _check("P-d semantic removed with a calibrated instrument named is kept",
+           build_channel_scope(blind_channels=["body"],
+                               semantic_instrument=calibrated)
+           ["semantic_instrument"] == calibrated, failures)
     voids = [audit(inp, regime=g) for g in REGIMES_OUT_OF_REACH]
     _check("P-b regime out of reach -> status VOID, regime named, no score",
            all(v["status"] == "VOID" and g in v["residual"]["void"]
