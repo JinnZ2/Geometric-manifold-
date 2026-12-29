@@ -173,5 +173,5 @@ and volume cells are as in section 6):
 |---|---|---|---|---|---|
 | 6 | 2 (confirmed 2, 4) | 1 (confirmed 3) | 1 (confirmed 1) | 1 (confirmed 6) | 1 (confirmed 5) |
 
-The correction text is the owner's order 336-F4, quoted. Co-authored, Kavik +
+The correction text is the owner's order 336-F4, quoted. Co-authored, JinnZ2 +
 Claude. License CC0-1.0. Observer slots: null.
