@@ -1878,8 +1878,8 @@
     {
       "text": "On topic loss-landscape geometry and basin stability, On the Superlinear Relationship between SGD Noise Covariance and Loss Landscape Curvature reports: Stochastic Gradient Descent (SGD) introduces anisotropic noise that is correlated with the local curvature of the loss landscape, thereby biasing optimization toward flat minima.",
       "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
-      "confidence": 0.6666666666666666,
-      "passed": 3,
+      "confidence": 0.7142857142857143,
+      "passed": 4,
       "failed": 1,
       "logical_form": "",
       "scope": {
@@ -1894,7 +1894,7 @@
       "status_override": "",
       "measured_passed": 0,
       "measured_failed": 0,
-      "beta_confidence": 0.6666666666666666,
+      "beta_confidence": 0.7142857142857143,
       "status": "untested"
     },
     {
@@ -2060,9 +2060,9 @@
     {
       "text": "On topic loss-landscape geometry and basin stability, Monroe: A Molecular Foundation Model for In-Context Probabilistic Inference reports: Bioassay activity prediction is often data-limited because drug-discovery datasets rely on time-consuming and expensive wet-lab experiments for data generation and evaluation.",
       "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
-      "confidence": 0.5,
+      "confidence": 0.3333333333333333,
       "passed": 0,
-      "failed": 0,
+      "failed": 1,
       "logical_form": "",
       "scope": {
         "topic": "loss-landscape geometry and basin stability",
@@ -2076,7 +2076,7 @@
       "status_override": "",
       "measured_passed": 0,
       "measured_failed": 0,
-      "beta_confidence": 0.5,
+      "beta_confidence": 0.3333333333333333,
       "status": "untested"
     },
     {
@@ -4818,9 +4818,9 @@
     {
       "text": "On topic loss-landscape geometry and basin stability, TRACE: Training Reasoning Agents for Causal Exploration with Synthesized Rewards reports: Reinforcement learning with verifiable rewards (RLVR) has advanced language-model reasoning in domains such as mathematics and code, where objective answers are inexpensive to check.",
       "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
-      "confidence": 0.375,
+      "confidence": 0.35294117647058826,
       "passed": 5,
-      "failed": 9,
+      "failed": 10,
       "logical_form": "",
       "scope": {
         "topic": "loss-landscape geometry and basin stability",
@@ -4834,7 +4834,7 @@
       "status_override": "",
       "measured_passed": 0,
       "measured_failed": 0,
-      "beta_confidence": 0.375,
+      "beta_confidence": 0.35294117647058826,
       "status": "untested"
     },
     {
@@ -5160,9 +5160,9 @@
     {
       "text": "On topic loss-landscape geometry and basin stability, Semifactual Credit-Augmented Policy Optimization reports: Reinforcement learning with verifiable rewards (RLVR) has improved the reasoning capabilities of large language models (LLMs), yet their predictions remain sensitive to task-irrelevant prompt features.",
       "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
-      "confidence": 0.6,
+      "confidence": 0.5625,
       "passed": 8,
-      "failed": 5,
+      "failed": 6,
       "logical_form": "",
       "scope": {
         "topic": "loss-landscape geometry and basin stability",
@@ -5176,7 +5176,7 @@
       "status_override": "",
       "measured_passed": 0,
       "measured_failed": 0,
-      "beta_confidence": 0.6,
+      "beta_confidence": 0.5625,
       "status": "untested"
     },
     {
@@ -5248,8 +5248,8 @@
     {
       "text": "On topic loss-landscape geometry and basin stability, Is Weight Tying Still Beneficial for Decoder-Only LLMs in Private Settings Under DP-SGD? reports: Differentially Private Stochastic Gradient Descent (DP-SGD) is a leading approach for privacy-preserving fine-tuning of large language models (LLMs).",
       "falsification": "Numeric check: an independent replication or reanalysis fails to reproduce the reported quantitative effect within a factor of 2.",
-      "confidence": 0.5,
-      "passed": 4,
+      "confidence": 0.5454545454545454,
+      "passed": 5,
       "failed": 4,
       "logical_form": "abs_diff_lt",
       "scope": {
@@ -5264,7 +5264,7 @@
       "status_override": "",
       "measured_passed": 0,
       "measured_failed": 0,
-      "beta_confidence": 0.5,
+      "beta_confidence": 0.5454545454545454,
       "status": "untested"
     },
     {
@@ -6068,9 +6068,9 @@
     {
       "text": "On topic safety drift, alignment repair and parameter-space monitoring, RECAST: Learning to Compute the Right Context through Adaptive Evidence Routing reports: Large language models are increasingly applied to tasks grounded in long, heterogeneous information sources.",
       "falsification": "Numeric check: an independent replication or reanalysis fails to reproduce the reported quantitative effect within a factor of 2.",
-      "confidence": 0.7272727272727273,
+      "confidence": 0.6666666666666666,
       "passed": 7,
-      "failed": 2,
+      "failed": 3,
       "logical_form": "abs_diff_lt",
       "scope": {
         "topic": "safety drift, alignment repair and parameter-space monitoring",
@@ -6084,7 +6084,7 @@
       "status_override": "",
       "measured_passed": 0,
       "measured_failed": 0,
-      "beta_confidence": 0.7272727272727273,
+      "beta_confidence": 0.6666666666666666,
       "status": "untested"
     },
     {
@@ -6756,8 +6756,8 @@
     {
       "text": "On topic loss-landscape geometry and basin stability, Hierarchical Residual Policy Learning for Real-World Mobile Manipulation with Sparse Human Guidance reports: Mobile Manipulation (MoMa) is a cornerstone of autonomous robotic systems, yet real-world fine-tuning remains a formidable challenge because of high-dimensional action spaces and intricate coupling between heterogeneous modules.",
       "falsification": "Numeric check: an independent replication or reanalysis fails to reproduce the reported quantitative effect within a factor of 2.",
-      "confidence": 0.3333333333333333,
-      "passed": 1,
+      "confidence": 0.42857142857142855,
+      "passed": 2,
       "failed": 3,
       "logical_form": "abs_diff_lt",
       "scope": {
@@ -6772,7 +6772,7 @@
       "status_override": "",
       "measured_passed": 0,
       "measured_failed": 0,
-      "beta_confidence": 0.3333333333333333,
+      "beta_confidence": 0.42857142857142855,
       "status": "untested"
     },
     {
@@ -7588,9 +7588,9 @@
     {
       "text": "On topic loss-landscape geometry and basin stability, Differentially Private Sparse Reward Estimation with Preference Feedback reports: Reinforcement Learning with Human Feedback (RLHF) has become a central paradigm for aligning Large Language Models with human values.",
       "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
-      "confidence": 0.42857142857142855,
+      "confidence": 0.375,
       "passed": 2,
-      "failed": 3,
+      "failed": 4,
       "logical_form": "",
       "scope": {
         "topic": "loss-landscape geometry and basin stability",
@@ -7604,7 +7604,7 @@
       "status_override": "",
       "measured_passed": 0,
       "measured_failed": 0,
-      "beta_confidence": 0.42857142857142855,
+      "beta_confidence": 0.375,
       "status": "untested"
     },
     {
@@ -8172,9 +8172,9 @@
     {
       "text": "On topic loss-landscape geometry and basin stability, Scaling Laws for Tool-Use Agents via Controllable Environment Synthesis reports: We explore how to build performant large language model (LLM) tool-use agents that complete complex, multi-step tasks.",
       "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
-      "confidence": 0.6666666666666666,
+      "confidence": 0.5,
       "passed": 1,
-      "failed": 0,
+      "failed": 1,
       "logical_form": "",
       "scope": {
         "topic": "loss-landscape geometry and basin stability",
@@ -8188,7 +8188,7 @@
       "status_override": "",
       "measured_passed": 0,
       "measured_failed": 0,
-      "beta_confidence": 0.6666666666666666,
+      "beta_confidence": 0.5,
       "status": "untested"
     },
     {
@@ -8894,8 +8894,8 @@
     {
       "text": "On topic loss-landscape geometry and basin stability, Perceptive Humanoid Motion from Simulation reports: Humanoid robots have the potential to automate a wide range of physical tasks.",
       "falsification": "Numeric check: an independent replication or reanalysis fails to reproduce the reported quantitative effect within a factor of 2.",
-      "confidence": 0.625,
-      "passed": 4,
+      "confidence": 0.6666666666666666,
+      "passed": 5,
       "failed": 2,
       "logical_form": "abs_diff_lt",
       "scope": {
@@ -8910,7 +8910,7 @@
       "status_override": "",
       "measured_passed": 0,
       "measured_failed": 0,
-      "beta_confidence": 0.625,
+      "beta_confidence": 0.6666666666666666,
       "status": "untested"
     },
     {
@@ -9095,9 +9095,9 @@
     {
       "text": "On topic loss-landscape geometry and basin stability, QUATRO: Query-Adaptive Trust Region Policy Optimization for LLM Fine-tuning reports: GRPO-style reinforcement learning (RL)-based LLM fine-tuning algorithms have recently gained popularity.",
       "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
-      "confidence": 0.75,
-      "passed": 2,
-      "failed": 0,
+      "confidence": 0.6666666666666666,
+      "passed": 3,
+      "failed": 1,
       "logical_form": "",
       "scope": {
         "topic": "loss-landscape geometry and basin stability",
@@ -9111,7 +9111,7 @@
       "status_override": "",
       "measured_passed": 0,
       "measured_failed": 0,
-      "beta_confidence": 0.75,
+      "beta_confidence": 0.6666666666666666,
       "status": "untested"
     },
     {
@@ -10297,9 +10297,9 @@
     {
       "text": "On topic loss-landscape geometry and basin stability, Bias-Only Training Dynamics in ReLU Networks reports: Neural networks with randomly initialized, fixed weights and trainable biases are universal approximators, yet the dynamics of bias-only training remain largely unexplored.",
       "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
-      "confidence": 0.75,
+      "confidence": 0.6666666666666666,
       "passed": 5,
-      "failed": 1,
+      "failed": 2,
       "logical_form": "",
       "scope": {
         "topic": "loss-landscape geometry and basin stability",
@@ -10313,7 +10313,7 @@
       "status_override": "",
       "measured_passed": 0,
       "measured_failed": 0,
-      "beta_confidence": 0.75,
+      "beta_confidence": 0.6666666666666666,
       "status": "untested"
     },
     {
@@ -10501,8 +10501,8 @@
     {
       "text": "On topic loss-landscape geometry and basin stability, The Dual-Tier Sentiment Framework: Scalable Multimodal UX Attribution in Web Search reports: Sustaining user experience (UX) quality in large-scale web search requires scalable evaluation.",
       "falsification": "Numeric check: an independent replication or reanalysis fails to reproduce the reported quantitative effect within a factor of 2.",
-      "confidence": 0.5,
-      "passed": 1,
+      "confidence": 0.6,
+      "passed": 2,
       "failed": 1,
       "logical_form": "abs_diff_lt",
       "scope": {
@@ -10517,7 +10517,7 @@
       "status_override": "",
       "measured_passed": 0,
       "measured_failed": 0,
-      "beta_confidence": 0.5,
+      "beta_confidence": 0.6,
       "status": "untested"
     },
     {
@@ -10545,9 +10545,9 @@
     {
       "text": "On topic loss-landscape geometry and basin stability, SUAF: Spectral Universal Advantage Features for Zero-Shot Policy Improvement reports: Reward-independent representations enable reinforcement learning agents to reuse knowledge across tasks, but limited representation capacity raises three fundamental questions: what statistical dependence should these representations capture, which components of that dependence should be retained fo",
       "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
-      "confidence": 0.625,
+      "confidence": 0.5555555555555556,
       "passed": 4,
-      "failed": 2,
+      "failed": 3,
       "logical_form": "",
       "scope": {
         "topic": "loss-landscape geometry and basin stability",
@@ -10561,7 +10561,7 @@
       "status_override": "",
       "measured_passed": 0,
       "measured_failed": 0,
-      "beta_confidence": 0.625,
+      "beta_confidence": 0.5555555555555556,
       "status": "untested"
     },
     {
@@ -11590,9 +11590,9 @@
     {
       "text": "On topic loss-landscape geometry and basin stability, Universality of certifiably 1-Lipschitz ReLU networks reports: Computing the Lipschitz constant of a neural network is NP-hard and intractable at practical network sizes.",
       "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
-      "confidence": 0.6666666666666666,
+      "confidence": 0.6,
       "passed": 5,
-      "failed": 2,
+      "failed": 3,
       "logical_form": "",
       "scope": {
         "topic": "loss-landscape geometry and basin stability",
@@ -11606,7 +11606,7 @@
       "status_override": "",
       "measured_passed": 0,
       "measured_failed": 0,
-      "beta_confidence": 0.6666666666666666,
+      "beta_confidence": 0.6,
       "status": "untested"
     },
     {
@@ -11863,8 +11863,8 @@
     {
       "text": "On topic loss-landscape geometry and basin stability, DexNDF: Object-Aware Geometric Dexterous Hand Priors reports: Learning dexterous manipulation priors requires modeling object-dependent robot-hand configuration spaces from sparse demonstrations.",
       "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
-      "confidence": 0.6666666666666666,
-      "passed": 5,
+      "confidence": 0.7,
+      "passed": 6,
       "failed": 2,
       "logical_form": "",
       "scope": {
@@ -11879,7 +11879,7 @@
       "status_override": "",
       "measured_passed": 0,
       "measured_failed": 0,
-      "beta_confidence": 0.6666666666666666,
+      "beta_confidence": 0.7,
       "status": "untested"
     },
     {
@@ -12403,9 +12403,9 @@
     {
       "text": "On topic loss-landscape geometry and basin stability, Time-Domain Similarity Search on a Reconfigurable CAM with Latch-Based Top-1 and Fixed-Radius Selection reports: Similarity search includes pairwise distance computation followed by top candidate selection, is critical in any classification tasks spanning classical machine learning to advanced large language model.",
       "falsification": "Numeric check: an independent replication or reanalysis fails to reproduce the reported quantitative effect within a factor of 2.",
-      "confidence": 0.5,
+      "confidence": 0.3333333333333333,
       "passed": 0,
-      "failed": 0,
+      "failed": 1,
       "logical_form": "abs_diff_lt",
       "scope": {
         "topic": "loss-landscape geometry and basin stability",
@@ -12419,7 +12419,7 @@
       "status_override": "",
       "measured_passed": 0,
       "measured_failed": 0,
-      "beta_confidence": 0.5,
+      "beta_confidence": 0.3333333333333333,
       "status": "untested"
     },
     {
@@ -13708,9 +13708,9 @@
     {
       "text": "On topic loss-landscape geometry and basin stability, SOLO: Self-Supervised On-Policy RL from Offline Agent Interactions reports: Online reinforcement learning (RL) has driven progress in large language model (LLM) agents, but building and running RL environments that faithfully simulate real-world workflows has become a bottleneck. [restricted: narrower scope within loss-landscape geometry and basin stability (run 2026-12-21)]",
       "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
-      "confidence": 0.4,
+      "confidence": 0.3333333333333333,
       "passed": 1,
-      "failed": 2,
+      "failed": 3,
       "logical_form": "",
       "scope": {
         "topic": "loss-landscape geometry and basin stability",
@@ -13727,7 +13727,7 @@
       "status_override": "",
       "measured_passed": 0,
       "measured_failed": 0,
-      "beta_confidence": 0.4,
+      "beta_confidence": 0.3333333333333333,
       "status": "untested"
     },
     {
@@ -15314,6 +15314,534 @@
       "reformulation_count": 0,
       "id": "eb613f3dd65c979f325e9ff4",
       "source_url": "http://arxiv.org/abs/2612.41387v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.5,
+      "status": "untested"
+    },
+    {
+      "text": "On topic loss-landscape geometry and basin stability, In-context calibration enables universal motor decoding across individuals, tasks and species reports: Motor decoders translate brain activity into movement, yet recorded neural populations rarely share a fixed correspondence across individuals or remain stable over time.",
+      "falsification": "Numeric check: an independent replication or reanalysis fails to reproduce the reported quantitative effect within a factor of 2.",
+      "confidence": 0.5,
+      "passed": 0,
+      "failed": 0,
+      "logical_form": "abs_diff_lt",
+      "scope": {
+        "topic": "loss-landscape geometry and basin stability",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "loss-landscape geometry and basin stability / arxiv findings",
+      "reformulation_count": 0,
+      "id": "c938cc2f6adb2e82b4a1e4a5",
+      "source_url": "http://arxiv.org/abs/2612.49156v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.5,
+      "status": "untested"
+    },
+    {
+      "text": "On topic loss-landscape geometry and basin stability, FocusBranch 2: Fast Few-Pixel Robustness Verification on GPUs reports: Changing a few pixels can be enough to flip an image classifier's prediction.",
+      "falsification": "Numeric check: an independent replication or reanalysis fails to reproduce the reported quantitative effect within a factor of 2.",
+      "confidence": 0.3333333333333333,
+      "passed": 0,
+      "failed": 1,
+      "logical_form": "abs_diff_lt",
+      "scope": {
+        "topic": "loss-landscape geometry and basin stability",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "loss-landscape geometry and basin stability / arxiv findings",
+      "reformulation_count": 0,
+      "id": "456200a934131ea5f27d8f9c",
+      "source_url": "http://arxiv.org/abs/2612.49125v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.3333333333333333,
+      "status": "untested"
+    },
+    {
+      "text": "On topic loss-landscape geometry and basin stability, An Optimal Memory Lower Bound for Learning Parity with Noise reports: In the parity learning problem, an unknown vector $x\\in\\mathbb{F}_2^n$ is to be recovered from a stream of random linear equations in $x$.",
+      "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
+      "confidence": 0.5,
+      "passed": 2,
+      "failed": 2,
+      "logical_form": "",
+      "scope": {
+        "topic": "loss-landscape geometry and basin stability",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "loss-landscape geometry and basin stability / arxiv findings",
+      "reformulation_count": 0,
+      "id": "9756bf371413eb4c320fe069",
+      "source_url": "http://arxiv.org/abs/2612.49123v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.5,
+      "status": "untested"
+    },
+    {
+      "text": "On topic loss-landscape geometry and basin stability, GraphSim: A Library for GNN-based Rigid-Body Physics Prediction reports: Graph neural network (GNN) simulators predict the motion of rigid objects in contact by encoding a scene as a graph of interacting mesh or object nodes and processing it with message passing.",
+      "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
+      "confidence": 0.5,
+      "passed": 1,
+      "failed": 1,
+      "logical_form": "",
+      "scope": {
+        "topic": "loss-landscape geometry and basin stability",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "loss-landscape geometry and basin stability / arxiv findings",
+      "reformulation_count": 0,
+      "id": "17cd0b84846d9c2c9655c452",
+      "source_url": "http://arxiv.org/abs/2612.49119v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.5,
+      "status": "untested"
+    },
+    {
+      "text": "On topic loss-landscape geometry and basin stability, Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models reports: Looped language models scale test-time computation by repeatedly applying a block of transformer layers.",
+      "falsification": "Numeric check: an independent replication or reanalysis fails to reproduce the reported quantitative effect within a factor of 2.",
+      "confidence": 0.5833333333333334,
+      "passed": 6,
+      "failed": 4,
+      "logical_form": "abs_diff_lt",
+      "scope": {
+        "topic": "loss-landscape geometry and basin stability",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "loss-landscape geometry and basin stability / arxiv findings",
+      "reformulation_count": 0,
+      "id": "ef84682ede11c0b7d35e61d0",
+      "source_url": "http://arxiv.org/abs/2612.49111v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.5833333333333334,
+      "status": "untested"
+    },
+    {
+      "text": "On topic loss-landscape geometry and basin stability, Weight-Space 3D Object Localization on Real-World NeRFs reports: We extend weight-space learning to 3D object localization in real-world scenes.",
+      "falsification": "Numeric check: an independent replication or reanalysis fails to reproduce the reported quantitative effect within a factor of 2.",
+      "confidence": 0.5833333333333334,
+      "passed": 6,
+      "failed": 4,
+      "logical_form": "abs_diff_lt",
+      "scope": {
+        "topic": "loss-landscape geometry and basin stability",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "loss-landscape geometry and basin stability / arxiv findings",
+      "reformulation_count": 0,
+      "id": "a3250b234080cd4651f8adca",
+      "source_url": "http://arxiv.org/abs/2612.49149v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.5833333333333334,
+      "status": "untested"
+    },
+    {
+      "text": "On topic loss-landscape geometry and basin stability, Steering and certified editing with nearest prototypes reports: Editing a fact in a language model, or steering its hidden states, can disturb answers that should stay the same.",
+      "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
+      "confidence": 0.23076923076923078,
+      "passed": 2,
+      "failed": 9,
+      "logical_form": "",
+      "scope": {
+        "topic": "loss-landscape geometry and basin stability",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "loss-landscape geometry and basin stability / arxiv findings",
+      "reformulation_count": 0,
+      "id": "62315ae1adba3edbba1745d7",
+      "source_url": "http://arxiv.org/abs/2612.49148v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.23076923076923078,
+      "status": "untested"
+    },
+    {
+      "text": "On topic loss-landscape geometry and basin stability, Loocas: a skillful small looped neural network for global weather forecasting reports: A numerical weather model forecasts the atmosphere by applying the same equations again and again.",
+      "falsification": "Numeric check: an independent replication or reanalysis fails to reproduce the reported quantitative effect within a factor of 2.",
+      "confidence": 0.75,
+      "passed": 5,
+      "failed": 1,
+      "logical_form": "abs_diff_lt",
+      "scope": {
+        "topic": "loss-landscape geometry and basin stability",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "loss-landscape geometry and basin stability / arxiv findings",
+      "reformulation_count": 0,
+      "id": "c382a31878ae5afb52971489",
+      "source_url": "http://arxiv.org/abs/2612.49145v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.75,
+      "status": "untested"
+    },
+    {
+      "text": "On topic loss-landscape geometry and basin stability, Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation reports: Large language model (LLM) agents are increasingly deployed in open-ended environments where task objectives are under-specified and no task-specific evaluator is available.",
+      "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
+      "confidence": 0.375,
+      "passed": 2,
+      "failed": 4,
+      "logical_form": "",
+      "scope": {
+        "topic": "loss-landscape geometry and basin stability",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "loss-landscape geometry and basin stability / arxiv findings",
+      "reformulation_count": 0,
+      "id": "b46da51981e45addb20e37c5",
+      "source_url": "http://arxiv.org/abs/2612.49083v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.375,
+      "status": "untested"
+    },
+    {
+      "text": "On topic loss-landscape geometry and basin stability, AGAM: Alignment-Gated Momentum For Deep Learning Optimization reports: Momentum-based optimizers underpin modern deep learning training, relying on accumulated past gradients to provide a reliable descent direction.",
+      "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
+      "confidence": 0.6666666666666666,
+      "passed": 3,
+      "failed": 1,
+      "logical_form": "",
+      "scope": {
+        "topic": "loss-landscape geometry and basin stability",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "loss-landscape geometry and basin stability / arxiv findings",
+      "reformulation_count": 0,
+      "id": "738496342f5a3aec76e7dca7",
+      "source_url": "http://arxiv.org/abs/2612.49043v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.6666666666666666,
+      "status": "untested"
+    },
+    {
+      "text": "On topic loss-landscape geometry and basin stability, Recalibrated Routing for LLM Judges: Optimizing Classification Metrics On A Budget reports: Routing is important in LLM-as-a-judge research because it combines models with different comparative strengths in a cost-effective manner.",
+      "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
+      "confidence": 0.6666666666666666,
+      "passed": 1,
+      "failed": 0,
+      "logical_form": "",
+      "scope": {
+        "topic": "loss-landscape geometry and basin stability",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "loss-landscape geometry and basin stability / arxiv findings",
+      "reformulation_count": 0,
+      "id": "b8ba73a149592109602352fa",
+      "source_url": "http://arxiv.org/abs/2612.49041v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.6666666666666666,
+      "status": "untested"
+    },
+    {
+      "text": "On topic loss-landscape geometry and basin stability, Depth Bounds for 1-Lipschitz Neural Networks reports: Neural networks with spectral-norm-constrained weights provide certified radii.",
+      "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
+      "confidence": 0.7333333333333333,
+      "passed": 10,
+      "failed": 3,
+      "logical_form": "",
+      "scope": {
+        "topic": "loss-landscape geometry and basin stability",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "loss-landscape geometry and basin stability / arxiv findings",
+      "reformulation_count": 0,
+      "id": "76b43d4e90643e11bd86c0a4",
+      "source_url": "http://arxiv.org/abs/2612.49038v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.7333333333333333,
+      "status": "untested"
+    },
+    {
+      "text": "On topic Fisher information and thermodynamics of learning, Optimizing Differentially Private Inference for Heterogeneous Data Partitions reports: We study hypothesis testing and mean estimation from $N$ observations partitioned across $m$ centers that cannot pool records.",
+      "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
+      "confidence": 0.5,
+      "passed": 0,
+      "failed": 0,
+      "logical_form": "",
+      "scope": {
+        "topic": "Fisher information and thermodynamics of learning",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "Fisher information and thermodynamics of learning / arxiv findings",
+      "reformulation_count": 0,
+      "id": "ac16081f76760ce66c7057c4",
+      "source_url": "http://arxiv.org/abs/2612.49124v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.5,
+      "status": "untested"
+    },
+    {
+      "text": "On topic safety drift, alignment repair and parameter-space monitoring, Learning When to Forget at Long Contexts reports: Decay-based position encodings such as ALiBi and FoX favor nearby tokens by down-weighting distant ones.",
+      "falsification": "Numeric check: an independent replication or reanalysis fails to reproduce the reported quantitative effect within a factor of 2.",
+      "confidence": 0.6666666666666666,
+      "passed": 1,
+      "failed": 0,
+      "logical_form": "abs_diff_lt",
+      "scope": {
+        "topic": "safety drift, alignment repair and parameter-space monitoring",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "safety drift, alignment repair and parameter-space monitoring / arxiv findings",
+      "reformulation_count": 0,
+      "id": "807320ddf28da38097d9b6cf",
+      "source_url": "http://arxiv.org/abs/2612.49109v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.6666666666666666,
+      "status": "untested"
+    },
+    {
+      "text": "On topic safety drift, alignment repair and parameter-space monitoring, Understanding Hidden-State Structure for Latent Communication in Multi-Agent LLMs reports: Latent communication methods for multi-agent LLMs often split hidden states into shared and private components, yet how agents' internal representations differ, how shared context reshapes them, and whether private-labeled features capture agent-specific information remain unclear.",
+      "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
+      "confidence": 0.6666666666666666,
+      "passed": 1,
+      "failed": 0,
+      "logical_form": "",
+      "scope": {
+        "topic": "safety drift, alignment repair and parameter-space monitoring",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "safety drift, alignment repair and parameter-space monitoring / arxiv findings",
+      "reformulation_count": 0,
+      "id": "4690c1a5dc5aa32119e7e061",
+      "source_url": "http://arxiv.org/abs/2612.49102v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.6666666666666666,
+      "status": "untested"
+    },
+    {
+      "text": "On topic safety drift, alignment repair and parameter-space monitoring, QMimic: Simple and Fast Humanoid Motion Tracking with Model-Free Off-Policy Reinforcement Learning reports: A single policy that tracks more than 100,000 humanoid motions can now be trained within minutes on a single GPU.",
+      "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
+      "confidence": 0.5,
+      "passed": 1,
+      "failed": 1,
+      "logical_form": "",
+      "scope": {
+        "topic": "safety drift, alignment repair and parameter-space monitoring",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "safety drift, alignment repair and parameter-space monitoring / arxiv findings",
+      "reformulation_count": 0,
+      "id": "c3a7bf72d2089640840ac687",
+      "source_url": "http://arxiv.org/abs/2612.49114v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.5,
+      "status": "untested"
+    },
+    {
+      "text": "On topic safety drift, alignment repair and parameter-space monitoring, When a Load-Balancing Loss Rewards Dead Experts: Sharp Global Geometry of Switch Routing reports: Top-1 mixture-of-experts routers are commonly regularized by the Switch auxiliary loss $L_{\\rm sw}=N\\sum_i f_iP_i$, which couples hard expert frequencies $f$ with mean soft routing probabilities $P$.",
+      "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
+      "confidence": 0.5,
+      "passed": 0,
+      "failed": 0,
+      "logical_form": "",
+      "scope": {
+        "topic": "safety drift, alignment repair and parameter-space monitoring",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "safety drift, alignment repair and parameter-space monitoring / arxiv findings",
+      "reformulation_count": 0,
+      "id": "7f1cb97917b29133cba7d624",
+      "source_url": "http://arxiv.org/abs/2612.49105v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.5,
+      "status": "untested"
+    },
+    {
+      "text": "On topic safety drift, alignment repair and parameter-space monitoring, Multiscale Label Manifolds for Label Distribution Learning reports: Label correlations are widely exploited in label distribution learning (LDL), yet the relationship between two labels can shift or even invert between broad sample groups and finer subgroups.",
+      "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
+      "confidence": 0.5,
+      "passed": 0,
+      "failed": 0,
+      "logical_form": "",
+      "scope": {
+        "topic": "safety drift, alignment repair and parameter-space monitoring",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "safety drift, alignment repair and parameter-space monitoring / arxiv findings",
+      "reformulation_count": 0,
+      "id": "0b848c30aa7b24edb1fdc38d",
+      "source_url": "http://arxiv.org/abs/2612.49103v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.5,
+      "status": "untested"
+    },
+    {
+      "text": "On topic safety drift, alignment repair and parameter-space monitoring, Cooked Data, Clean Report: Language Models Vouch for Fabricated Research Results reports: Language models are increasingly used to check scientific papers.",
+      "falsification": "Numeric check: an independent replication or reanalysis fails to reproduce the reported quantitative effect within a factor of 2.",
+      "confidence": 0.875,
+      "passed": 6,
+      "failed": 0,
+      "logical_form": "abs_diff_lt",
+      "scope": {
+        "topic": "safety drift, alignment repair and parameter-space monitoring",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "safety drift, alignment repair and parameter-space monitoring / arxiv findings",
+      "reformulation_count": 0,
+      "id": "fe185acd536ef63ee8de4917",
+      "source_url": "http://arxiv.org/abs/2612.49090v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.875,
+      "status": "untested"
+    },
+    {
+      "text": "On topic model collapse, variance suppression and recursive training, SS-GEN: Simulation Of Distribution Tails Using Generative Models reports: (no abstract)",
+      "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
+      "confidence": 0.3076923076923077,
+      "passed": 3,
+      "failed": 8,
+      "logical_form": "",
+      "scope": {
+        "topic": "model collapse, variance suppression and recursive training",
+        "source": "crossref",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "model collapse, variance suppression and recursive training / crossref findings",
+      "reformulation_count": 0,
+      "id": "41d1dc149b531500e6a24f34",
+      "source_url": "https://doi.org/10.1109/wsc70548.2026.11858335",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.3076923076923077,
+      "status": "untested"
+    },
+    {
+      "text": "On topic model collapse, variance suppression and recursive training, Concept Trajectories for Auditing Undesirable Behavior in Long-Form Generation reports: Large language models (LLMs) can exhibit undesirable behaviors during long-form generation, yet it remains difficult to audit how behavior-associated signals unfold over the response.",
+      "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
+      "confidence": 0.3333333333333333,
+      "passed": 0,
+      "failed": 1,
+      "logical_form": "",
+      "scope": {
+        "topic": "model collapse, variance suppression and recursive training",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "model collapse, variance suppression and recursive training / arxiv findings",
+      "reformulation_count": 0,
+      "id": "a58e4f11adc81bbab13bc247",
+      "source_url": "http://arxiv.org/abs/2612.49062v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.3333333333333333,
+      "status": "untested"
+    },
+    {
+      "text": "On topic model collapse, variance suppression and recursive training, How Many Answers Should We Retry: The Limits of Re-optimization after Conformal Calibration reports: Language model services can retry difficult requests with a larger model.",
+      "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
+      "confidence": 0.2857142857142857,
+      "passed": 1,
+      "failed": 4,
+      "logical_form": "",
+      "scope": {
+        "topic": "model collapse, variance suppression and recursive training",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "model collapse, variance suppression and recursive training / arxiv findings",
+      "reformulation_count": 0,
+      "id": "e0a3d4df66784ae7a059c2f3",
+      "source_url": "http://arxiv.org/abs/2612.49050v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.2857142857142857,
+      "status": "untested"
+    },
+    {
+      "text": "On topic hidden variable detection / causal discovery from residuals, Self-Normalized Conditional Independence Testing for Time Series with Conditional Generators reports: Conditional independence testing plays an important role in studying predictive relationships and assessing model assumptions in time series.",
+      "falsification": "Replication check: an independent replication or reanalysis of the reported result contradicts it on the same task/metric class.",
+      "confidence": 0.6666666666666666,
+      "passed": 1,
+      "failed": 0,
+      "logical_form": "",
+      "scope": {
+        "topic": "hidden variable detection / causal discovery from residuals",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "hidden variable detection / causal discovery from residuals / arxiv findings",
+      "reformulation_count": 0,
+      "id": "0a2144e805e5e06a06a138e0",
+      "source_url": "http://arxiv.org/abs/2612.49051v1",
+      "status_override": "",
+      "measured_passed": 0,
+      "measured_failed": 0,
+      "beta_confidence": 0.6666666666666666,
+      "status": "untested"
+    },
+    {
+      "text": "On topic hidden variable detection / causal discovery from residuals, Three Bits Are Enough: Training-Free Transform Coding of the Key-Value Cache reports: The key-value (KV) cache dominates the memory of long-context inference and is increasingly stored and shared across memory tiers.",
+      "falsification": "Numeric check: an independent replication or reanalysis fails to reproduce the reported quantitative effect within a factor of 2.",
+      "confidence": 0.5,
+      "passed": 0,
+      "failed": 0,
+      "logical_form": "abs_diff_lt",
+      "scope": {
+        "topic": "hidden variable detection / causal discovery from residuals",
+        "source": "arxiv",
+        "config_hash": "e0aafb43c5315474"
+      },
+      "reference_class": "hidden variable detection / causal discovery from residuals / arxiv findings",
+      "reformulation_count": 0,
+      "id": "4d95b02bb035864ede4176f1",
+      "source_url": "http://arxiv.org/abs/2612.49014v1",
       "status_override": "",
       "measured_passed": 0,
       "measured_failed": 0,
