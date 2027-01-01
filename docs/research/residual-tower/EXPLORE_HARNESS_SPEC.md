@@ -192,7 +192,10 @@ Source: Perplexity review of 2026-11-20 (Claude family, unsalted hashes can be
 guessed); scope set by Kimi's response, item 5,
 `../review2-harness-run/REVIEW_RESPONSE_2026-11-21_perplexity_kimi.md`.
 Drafted by Perplexity (Claude family, same family as the harness builder; exposed:
-read the harness, the commitments and the tower source). Not independently reviewed.
+read the harness, the commitments and the tower source). Partly reviewed: GPT-6 Codex
+(OpenAI GPT family), at af4ecc3, HOLD, relayed by the owner and posted on PR #77. Its
+findings on the custodian and on missing tests are taken in below. The construction was
+not certified and is OPEN.
 
 ### The gap
 
@@ -243,6 +246,9 @@ sealed2:<sha256 hex of canonical({
   repository. No nonce, and no plain output, is committed before the reveal.
 - New commitments go to `expected/commitments_v2.json`. `commitments.json` is not edited.
 
+Cryptographic review of this construction: OPEN. The prototype shows that it behaves as
+written; it does not show that it is secure.
+
 ### Protocol
 
 The **custodian** holds the expected openings. The custodian is exposed and cannot be a
@@ -262,6 +268,14 @@ the research). Conditions, PROPOSED:
 - Claude built the harness and now also holds the answers. So a non-Claude family
   recomputes every seal and every REVIEW diff at the reveal.
 
+Recomputing shows that the comparison is reproducible. It does not show that the expected
+answer is right, so that is checked separately, and first:
+
+0. VALIDATE (PROPOSED, from the GPT review). Before COMMIT, a validator from a family other
+   than the answer's author works out the answer without seeing the expected one; the two
+   are then compared. Differ or not checked: the item is not committed. The validator is
+   then exposed and cannot run BLIND on that item. For planted defects this is the
+   second-family check already in `PLANTED_DEFECT_SPEC.md` §4, step 2.
 1. COMMIT. The custodian commits the `sealed2:` values and the list of planned runners
    before any run.
 2. BLIND. The runner seals its output with its own fresh nonce, commits the record, and
@@ -269,8 +283,9 @@ the research). Conditions, PROPOSED:
    record would let the next runner guess from it.
 3. REVIEW. The custodian recomputes both seals, then compares the two plain outputs.
    The REVIEW record lists diffs only, with no nonce and no plain text.
-4. REVEAL. The owner orders it, per item, once every planned runner has committed.
-   Both openings are published and anyone can recompute steps 1-3. The item is then
+4. REVEAL. The owner orders it, per item, once every planned runner has committed or has
+   a recorded disposition (below). All openings for the item are published and anyone can
+   recompute steps 1-3. The item is then
    **spent**: no later run on it can be BLIND.
 
 | case at REVIEW | `status_tag` | `diff` |
@@ -279,6 +294,20 @@ the research). Conditions, PROPOSED:
 | both seals open, outputs differ | OBSERVED | `["output mismatch; reveal pending"]` |
 | a seal does not open, or subject/item differ | VOID | `void`; reason in `notes` |
 | a nonce is lost | VOID, permanently for that seal | `void`; reason in `notes` |
+
+If an expected answer is found wrong after COMMIT, the item is VOID. The commitment is not
+replaced; a corrected answer is a new item with a new id.
+
+**Item register** (PROPOSED): `runs/held_items.jsonl`, append-only, public, no answers and
+no nonces. One line per event, each with the item id and a date:
+
+| event | content |
+|---|---|
+| `validated` | validator and family, `agree` / `differ`, method |
+| `committed` | the seal, the planned runners |
+| `exposed` | a participant who has seen the answer: author, custodian, validator, or anyone who declares it |
+| `disposition` | a planned runner who will not commit: `withdrawn` or `unavailable`, with the reason. Recorded by the owner; not a mismatch and not a pass. A replacement is a new planned runner, added before the reveal. |
+| `spent` | the item was revealed |
 
 One REVIEW per runner per item. Each match/mismatch answer confirms or rules out one
 guess, so repeated tries would bring the guessing attack back through the custodian.
@@ -290,12 +319,15 @@ guess, so repeated tries would bring the guessing attack back through the custod
 - REVIEW for held items takes two openings files and compares outputs. The existing
   `compare()` stays as it is for `sealed:` items.
 - Any openings path inside the repository is refused, using `outside_repo()`.
+- BLIND on a held item reads the register and refuses a participant listed as `exposed`, an
+  item marked `spent`, and an item with no `validated: agree` line.
 - The record keeps its 19 fields. Existing records stay valid and are not rewritten.
 
 ### Acceptance tests for a build
 
 Construction and comparison (S1-S7) passed in a throwaway prototype outside the
-repository, 2026-12-31. S8-S10 need the build and are not run.
+repository, 2026-12-31. S8-S14 need the build and are not run.
+S11-S14 come from the GPT review.
 
 | id | test | prototype |
 |---|---|---|
@@ -309,14 +341,20 @@ repository, 2026-12-31. S8-S10 need the build and are not run.
 | S8 | unsalted seal on a held item refused | not run |
 | S9 | openings path inside the repository refused | not run |
 | S10 | all records already in `runs/` still validate | not run |
+| S11 | planned runner withdraws: reveal refused until a disposition is recorded, then allowed; the runner counts as neither match nor mismatch | not run |
+| S12 | participant listed as `exposed`: BLIND refused | not run |
+| S13 | item marked `spent`: BLIND refused | not run |
+| S14 | answer validation and REVIEW comparison are separate entries; a REVIEW `[]` does not create or replace a `validated` line | not run |
 
 ### What this does not establish
 
 - It does not detect exposure. A runner shown the answer another way still looks BLIND.
-- It does not show that an expected answer is right, only that it was not changed after
-  the commit.
+  S12 catches listed exposure only.
+- A seal does not show that an expected answer is right, only that it was not changed after
+  the commit. Validation is agreement between two families, and both can be wrong.
 - Until the reveal, REVIEW results on held items rest on the custodian's word. A false
   report shows at the reveal, and only if the reveal happens.
+- The exposure and reveal limits above are stated wherever held-item results are published.
 - No slot is filled. `held_answer_probes` and `planted_defect` stay VOID.
 
 ### Owner decisions
@@ -326,5 +364,7 @@ repository, 2026-12-31. S8-S10 need the build and are not run.
   plus one private backup, since a single lost copy makes every seal in it VOID.
 - When are items revealed? DECIDED 2026-12-31: once every planned runner has committed.
   The list of planned runners is written down at COMMIT, so "every" has a fixed meaning.
+  PROPOSED, needs the owner's yes: a planned runner with a recorded disposition no longer
+  holds up the reveal.
 
 Observer slots: null.
