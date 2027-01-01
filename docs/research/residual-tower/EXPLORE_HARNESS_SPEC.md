@@ -188,14 +188,12 @@ Dated addition, appended; the text above is unchanged (sha256 of the file before
 this addition: `46e295b6a1c4fe84314eb0495cd3c35da11c3ca6b6887ea0033704fe1a9db62f`,
 at cd1d102). Status: PROPOSED. No code; the build needs its own order.
 
-Source: Perplexity review of 2026-11-20 (Claude family, unsalted hashes can be
-guessed); scope set by Kimi's response, item 5,
-`../review2-harness-run/REVIEW_RESPONSE_2026-11-21_perplexity_kimi.md`.
-Drafted by Perplexity (Claude family, same family as the harness builder; exposed:
-read the harness, the commitments and the tower source). Partly reviewed: GPT-6 Codex
-(OpenAI GPT family), at af4ecc3, HOLD, relayed by the owner and posted on PR #77. Its
-findings on the custodian and on missing tests are taken in below. The construction was
-not certified and is OPEN.
+Source: Perplexity review of 2026-11-20 (unsalted hashes can be guessed); scope set by
+Kimi's response, item 5,
+`../review2-harness-run/REVIEW_RESPONSE_2026-11-21_perplexity_kimi.md`. Drafted by
+Perplexity (Claude family, same as the harness builder; exposed: read the harness, the
+commitments and the tower source). Reviews taken in, both HOLD and both on PR #77: GPT-6
+Codex at af4ecc3, Kimi K3.2 Flash at ab9e8a1. This revision has not been re-reviewed.
 
 ### The gap
 
@@ -203,168 +201,172 @@ not certified and is OPEN.
 can list the plausible outputs can hash each one and compare.
 
 OBSERVED, 2026-12-31, on the filed commitments: `quarter-tie`, `third-nondyadic` and
-`pi-approx` were each recovered from their hash, from a list of at most 167,042
-candidates per probe, in under 10 s each. The two encoder functions were disabled
-during the run. The list used the public output format, the public grid, and the two
-L0 codes nearest the input. The recovered outputs are not printed here.
+`pi-approx` were each recovered from their hash, from at most 167,042 candidates per
+probe, in under 10 s each, with the two encoder functions disabled. The list used the
+public output format, the public grid, and the two L0 codes nearest the input. The
+recovered outputs are not printed here. Not reproduced by either reviewer.
 
 ### Scope: which items get salt
 
-| item | seal | why |
+| item | seal | this section covers |
 |---|---|---|
-| the seven RUNNABLE probes at the current pin | `sealed:` (unchanged) | The output can be had by running the public code, and the unsalted hashes are already in git history. Salt would hide nothing. |
-| `held_answer_probes` (slot VOID) | `sealed2:` required | The seal is the only barrier, if the answer is not derivable. |
-| `planted_defect` known-answer records (`../deviations/PLANTED_DEFECT_SPEC.md` §4, step 3) | `sealed2:` required | Same; some fields have few values (class, carrier). |
+| the seven RUNNABLE probes at the current pin | `sealed:` (unchanged) | Nothing changes. Public code gives the output and the hashes are already in git history, so salt would hide nothing. |
+| `held_answer_probes` (slot VOID) | `sealed2:` | Seal and protocol. |
+| `planted_defect` known-answer records | `sealed2:`, role `expected` only | The seal only. |
 
-Rule: salt an item only if its answer cannot be derived from public files. Salt does
-not turn a derivable probe into a held one.
+Rule: salt an item only if its answer cannot be derived from public files. Salt does not
+turn a derivable probe into a held one.
 
-Cost, and the reason not to salt everything: unsalted seals can be compared by anyone.
-OBSERVED: the 7 Kimi (L2) and 7 Claude (L1) BLIND seals in
-`../review2-harness-run/records_after_kimi_run.jsonl` all equal the commitments, and
-this is checkable from hashes alone. Salted seals lose that until the reveal.
+Cost of salting: unsalted seals can be compared by anyone. OBSERVED: the 7 Kimi (L2) and
+7 Claude (L1) BLIND seals in `../review2-harness-run/records_after_kimi_run.jsonl` all
+equal the commitments, from hashes alone. Salted seals lose that until the reveal.
+
+Planted defects: this amends `../deviations/PLANTED_DEFECT_SPEC.md` §4, step 3 (`sealed:`
+becomes `sealed2:`) and nothing else. The seeder seals the known-answer record, so the
+runner never needs the seed id (§7 there). Runs, arms, label conditions, second-family
+verification and catch / near-miss / false-alarm scoring stay under that spec. The
+equality comparison below is not used for them: two wordings of one catch are not equal
+strings.
 
 ### Construction
+
+An *opening* is exactly these six string fields; the seal is its hash:
 
 ```
 sealed2:<sha256 hex of canonical({
     "scheme":  "explore-harness/sealed2",
     "role":    "expected" | "record",
-    "subject": <pin_key for a probe; carrier sha256 for a planted defect>,
-    "item":    <probe id or seed id>,
+    "subject": <see below>,
+    "item":    <item id>,
     "nonce":   <64 lowercase hex characters>,
     "output":  <the verbatim text being sealed>
 })>
 ```
 
 - `canonical` is the harness's existing function (sorted keys, fixed separators, ASCII).
-- `nonce` = `secrets.token_hex(32)`: 256 random bits, one fresh nonce per seal, never
-  reused and never derived from a seed, a date or the item id.
-- `role`, `subject` and `item` are inside the hash, so a seal cannot be moved to another
-  item, pin or role.
-- An *opening* is `{role, subject, item, nonce, output}`. Openings are kept outside the
-  repository. No nonce, and no plain output, is committed before the reveal.
-- New commitments go to `expected/commitments_v2.json`. `commitments.json` is not edited.
+- `nonce` = `secrets.token_hex(32)`: 256 random bits, fresh for every seal.
+- `subject` for a held probe = `<pin_key>|probe=<sha256 of the probe definition>`.
+  `pin_key` alone covers the tower and the stack, not the probe's input or output format.
+  For a planted defect, `subject` = the carrier's sha256.
+- An opening with a missing, extra or non-string field, another `scheme`, or a malformed
+  nonce is refused.
+- Openings are never in the repository, an issue, a PR, or a chat that a runner can read,
+  until the reveal.
+- Commitments go to `expected/commitments_v2.json`. `commitments.json` is not edited.
 
-Cryptographic review of this construction: OPEN. The prototype shows that it behaves as
-written; it does not show that it is secure.
+Cryptographic review: Kimi agrees the answer is hidden while the nonce is secret and
+fresh, and that a seal cannot be changed or moved to another `role`, `subject` or `item`.
+This is computational, and it covers the hash only, not the people around it.
 
-### Protocol
+### Protocol for held-answer probes
 
-The **custodian** holds the expected openings. The custodian is exposed and cannot be a
-BLIND runner on those items.
+Claude is the **custodian** (owner decision, 2026-12-31): it prepares the expected
+opening and keeps the register. The owner stores all openings. The custodian never needs
+the runners' openings before the reveal.
 
-Custodian: **Claude** (owner decision, chat, 2026-12-31: Claude organizes, the others do
-the research). Conditions, PROPOSED:
+Families are counted by model maker, not by app: Perplexity running Claude is Claude. For
+each item, the families of the answer's author, the custodian and the validator are
+**exposed**, and no session of an exposed family runs BLIND on it. So Claude never runs
+BLIND on a held item. The *author* is whoever produced the expected answer.
 
-- One named Claude session or project does the custody work. It runs no probes on held
-  items.
-- The openings file is stored by the owner, outside the repository. A Claude session can
-  end or lose its context, and a lost nonce makes that seal VOID for good.
-- BLIND runs on held items that are meant to count as cross-family come from non-Claude
-  families. Family is the model, not the app: Perplexity running Claude is Claude.
-- A Claude session that never saw the openings may still run BLIND, at L1 at most, with
-  the shared family stated in `exposure`.
-- Claude built the harness and now also holds the answers. So a non-Claude family
-  recomputes every seal and every REVIEW diff at the reveal.
+1. VALIDATE. A validator from a family other than the author's works out the answer
+   without seeing the expected one. The custodian compares. This is stricter than
+   `PLANTED_DEFECT_SPEC.md` §4, step 2, where the verifier sees the known answer.
+2. COMMIT. Refused if validation is missing or differs. Otherwise one register entry holds
+   the seal, subject, author, custodian, validator and method, the exposed families, and
+   the planned runners, one per family. The list is then fixed. A later addition or a
+   corrected answer needs a new item with a new id.
+3. BLIND. The order to each runner names the git commit holding the register entry. The
+   runner seals its output with its own nonce, the record is committed, and the opening
+   goes to the owner privately, labelled with the record's `run_id`. One BLIND record per
+   family per item.
+4. REVEAL. The owner orders it once every planned runner has committed. The expected
+   opening and every runner opening are published, keyed by `run_id`. The item is then
+   **spent**: no later run on it is BLIND.
+5. REVIEW. Only now are outputs compared, and anyone can do it. Every BLIND record on the
+   item gets a row, including those whose opening is missing. A non-Claude family
+   recomputes all of it.
 
-Recomputing shows that the comparison is reproducible. It does not show that the expected
-answer is right, so that is checked separately, and first:
-
-0. VALIDATE (PROPOSED, from the GPT review). Before COMMIT, a validator from a family other
-   than the answer's author works out the answer without seeing the expected one; the two
-   are then compared. Differ or not checked: the item is not committed. The validator is
-   then exposed and cannot run BLIND on that item. For planted defects this is the
-   second-family check already in `PLANTED_DEFECT_SPEC.md` §4, step 2.
-1. COMMIT. The custodian commits the `sealed2:` values and the list of planned runners
-   before any run.
-2. BLIND. The runner seals its output with its own fresh nonce, commits the record, and
-   only then sends its opening to the custodian. Its own nonce matters: an unsalted
-   record would let the next runner guess from it.
-3. REVIEW. The custodian recomputes both seals, then compares the two plain outputs.
-   The REVIEW record lists diffs only, with no nonce and no plain text.
-4. REVEAL. The owner orders it, per item, once every planned runner has committed or has
-   a recorded disposition (below). All openings for the item are published and anyone can
-   recompute steps 1-3. The item is then
-   **spent**: no later run on it can be BLIND.
+No match or mismatch is given to anyone before step 4. An early answer would confirm or
+rule out a guess, and a 2-bit answer falls in at most 4 tries.
 
 | case at REVIEW | `status_tag` | `diff` |
 |---|---|---|
-| both seals open, outputs equal | OBSERVED | `[]` |
-| both seals open, outputs differ | OBSERVED | `["output mismatch; reveal pending"]` |
-| a seal does not open, or subject/item differ | VOID | `void`; reason in `notes` |
-| a nonce is lost | VOID, permanently for that seal | `void`; reason in `notes` |
+| both seals open in the right role, subject and item; outputs equal | OBSERVED | `[]` |
+| same, outputs differ | OBSERVED | `["output mismatch"]` |
+| opening missing, does not open, wrong role / subject / item, or nonce reused | VOID | `void`; reason in `notes` |
+| the expected opening does not open | VOID for every record on the item | `void`; reason in `notes` |
 
-If an expected answer is found wrong after COMMIT, the item is VOID. The commitment is not
-replaced; a corrected answer is a new item with a new id.
+**Register**: `runs/held_items.jsonl`, append-only, public, no answers and no nonces.
+Events: `committed` (step 2), `exposed` (a further family that has seen the answer),
+`disposition` (below), `revealed`.
 
-**Item register** (PROPOSED): `runs/held_items.jsonl`, append-only, public, no answers and
-no nonces. One line per event, each with the item id and a date:
-
-| event | content |
-|---|---|
-| `validated` | validator and family, `agree` / `differ`, method |
-| `committed` | the seal, the planned runners |
-| `exposed` | a participant who has seen the answer: author, custodian, validator, or anyone who declares it |
-| `disposition` | a planned runner who will not commit: `withdrawn` or `unavailable`, with the reason. Recorded by the owner; not a mismatch and not a pass. A replacement is a new planned runner, added before the reveal. |
-| `spent` | the item was revealed |
-
-One REVIEW per runner per item. Each match/mismatch answer confirms or rules out one
-guess, so repeated tries would bring the guessing attack back through the custodian.
+**Disposition**: a planned runner that will not commit is recorded by the owner as
+`withdrawn` or `unavailable`, with the reason. It is allowed only if that family has no
+BLIND record on the item. It gets no REVIEW row and is left out of both counts; the
+published table states how many. Under the owner's current rule it does not release the
+reveal. PROPOSED, needs the owner's yes: it does.
 
 ### Changes a build would make
 
-- `is_sealed()` accepts `sealed2:<64 hex>`. Today the validator refuses it (OBSERVED).
-- `validate_record()` refuses an unsalted `sealed:` for an item marked held.
-- REVIEW for held items takes two openings files and compares outputs. The existing
-  `compare()` stays as it is for `sealed:` items.
+- `is_sealed()` accepts `sealed2:<64 lowercase hex>`. Today it does not (OBSERVED).
+- A held item's BLIND record with status OBSERVED must carry `sealed2:`. Today OBSERVED
+  with `raw_output` = `void` is accepted (OBSERVED).
+- New COMMIT path, with the step 2 refusals, writing only `commitments_v2.json` and the
+  register. `cmd_commit_expected()` stays as it is for `sealed:` items.
+- BLIND on a held item checks the register at the start and again at append: refuses an
+  exposed or unplanned family, a spent item, a second record, and a seal already in use.
+  It reads the register only, never `expected/`.
+- New REVIEW path for held items, run after the reveal, reading `commitments_v2.json` and
+  recording its sha256. `review_records()` and `compare()` stay for `sealed:` items.
 - Any openings path inside the repository is refused, using `outside_repo()`.
-- BLIND on a held item reads the register and refuses a participant listed as `exposed`, an
-  item marked `spent`, and an item with no `validated: agree` line.
-- The record keeps its 19 fields. Existing records stay valid and are not rewritten.
+- Records keep their 19 fields. Existing records are not rewritten.
 
 ### Acceptance tests for a build
 
-Construction and comparison (S1-S7) passed in a throwaway prototype outside the
-repository, 2026-12-31. S8-S14 need the build and are not run.
-S11-S14 come from the GPT review.
+"Model" = passed on 2026-12-31 in an in-memory model of these rules, posted on PR #77.
+That is not a harness run; every test is not run on a build.
 
-| id | test | prototype |
+| id | test | status |
 |---|---|---|
-| S1 | same output, two nonces: seals differ | pass |
-| S2 | both open, same output: `[]` | pass |
-| S3 | planted wrong output: mismatch | pass |
-| S4 | planted wrong nonce: VOID, not mismatch | pass |
-| S5 | changed item, subject or role: seal differs | pass |
-| S6 | empty, short or non-hex nonce refused | pass |
-| S7 | guess list that contains the answer: found if unsalted (control), not found if salted, found again once the nonce is given | pass |
-| S8 | unsalted seal on a held item refused | not run |
-| S9 | openings path inside the repository refused | not run |
-| S10 | all records already in `runs/` still validate | not run |
-| S11 | planned runner withdraws: reveal refused until a disposition is recorded, then allowed; the runner counts as neither match nor mismatch | not run |
-| S12 | participant listed as `exposed`: BLIND refused | not run |
-| S13 | item marked `spent`: BLIND refused | not run |
-| S14 | answer validation and REVIEW comparison are separate entries; a REVIEW `[]` does not create or replace a `validated` line | not run |
+| S1 | same output, two nonces: seals differ | model |
+| S2 | same output: `[]` | model |
+| S3 | planted wrong output: mismatch | model |
+| S4 | wrong nonce: VOID, not mismatch | model |
+| S5 | changed item, subject or role: seal differs | model |
+| S6 | nonce empty, 63 or 65 long, uppercase, non-hex or non-string: refused | model |
+| S7 | guess list with the answer: not found without the nonce, found with it | model |
+| S8 | held record with `sealed:`, `void` or plain output: refused | model |
+| S9 | openings path inside the repository: refused | not run |
+| S10 | records already in `runs/` still validate; `sealed:` items behave as before | not run |
+| S11 | runner outstanding: reveal refused. Disposition after a BLIND record: refused. Disposition releases the reveal only if the owner says yes | model |
+| S12 | author, custodian and validator are exposed by COMMIT itself, then refused BLIND | model |
+| S13 | spent item: BLIND refused, including a run started before the reveal and appended after | model |
+| S14 | COMMIT refused if validation is missing, differs, or is by the author's family | model |
+| S15 | second BLIND record by one family on one item: refused | model |
+| S16 | opening for another item, subject or role: VOID at REVIEW. Wrong scheme or extra field: refused | model |
+| S17 | copied runner seal, or the expected seal reused as a record: refused | model |
+| S18 | BLIND record with no opening at the reveal: gets a VOID row, not dropped | model |
+| S19 | COMMIT and held REVIEW never read or write `commitments.json`; BLIND never opens `expected/` | not run |
 
 ### What this does not establish
 
-- It does not detect exposure. A runner shown the answer another way still looks BLIND.
-  S12 catches listed exposure only.
-- A seal does not show that an expected answer is right, only that it was not changed after
-  the commit. Validation is agreement between two families, and both can be wrong.
-- Until the reveal, REVIEW results on held items rest on the custodian's word. A false
-  report shows at the reveal, and only if the reveal happens.
-- The exposure and reveal limits above are stated wherever held-item results are published.
+These limits are stated wherever held-item results are published.
+
+- Coaching is not detected. If anyone gives a runner the answer, its run looks BLIND and
+  the reveal shows a clean match. A match means equal values, not independent work.
+- Family is declared, not verified. A runner that misstates it passes the checks.
+- Validation is agreement between two families, and both can be wrong.
+- "Append-only" is a convention. Rewritten git history would look consistent, except to
+  someone who kept an earlier commit id. Step 3 gives every runner one.
 - No slot is filled. `held_answer_probes` and `planted_defect` stay VOID.
 
 ### Owner decisions
 
-- Who is the custodian? DECIDED 2026-12-31: Claude (see Protocol).
-- Where is the openings file kept? DECIDED 2026-12-31: on the owner's own device. PROPOSED:
-  plus one private backup, since a single lost copy makes every seal in it VOID.
-- When are items revealed? DECIDED 2026-12-31: once every planned runner has committed.
-  The list of planned runners is written down at COMMIT, so "every" has a fixed meaning.
-  PROPOSED, needs the owner's yes: a planned runner with a recorded disposition no longer
-  holds up the reveal.
+- Custodian: DECIDED 2026-12-31, Claude.
+- Openings: DECIDED 2026-12-31, on the owner's own device. PROPOSED: plus one private
+  backup, since a lost nonce makes that seal VOID for good.
+- Reveal: DECIDED 2026-12-31, once every planned runner has committed.
+- OPEN: does a recorded disposition release the reveal?
 
 Observer slots: null.
