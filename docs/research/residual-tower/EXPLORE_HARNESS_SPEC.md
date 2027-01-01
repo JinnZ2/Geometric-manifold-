@@ -280,9 +280,9 @@ BLIND on a held item. The *author* is whoever produced the expected answer.
    runner seals its output with its own nonce, the record is committed, and the opening
    goes to the owner privately, labelled with the record's `run_id`. One BLIND record per
    family per item.
-4. REVEAL. The owner orders it once every planned runner has committed. The expected
-   opening and every runner opening are published, keyed by `run_id`. The item is then
-   **spent**: no later run on it is BLIND.
+4. REVEAL. The owner orders it once every planned runner has committed or has a recorded
+   disposition (below). The expected opening and every runner opening are published, keyed
+   by `run_id`. The item is then **spent**: no later run on it is BLIND.
 5. REVIEW. Only now are outputs compared, and anyone can do it. Every BLIND record on the
    item gets a row, including those whose opening is missing. A non-Claude family
    recomputes all of it.
@@ -304,8 +304,9 @@ Events: `committed` (step 2), `exposed` (a further family that has seen the answ
 **Disposition**: a planned runner that will not commit is recorded by the owner as
 `withdrawn` or `unavailable`, with the reason. It is allowed only if that family has no
 BLIND record on the item. It gets no REVIEW row and is left out of both counts; the
-published table states how many. Under the owner's current rule it does not release the
-reveal. PROPOSED, needs the owner's yes: it does.
+published table states how many. It is final: that family cannot then run BLIND on the
+item. A recorded disposition releases the reveal (owner decision, 2026-12-31); a runner
+that is only silent, with nothing recorded, still blocks it.
 
 ### Changes a build would make
 
@@ -339,7 +340,7 @@ That is not a harness run; every test is not run on a build.
 | S8 | held record with `sealed:`, `void` or plain output: refused | model |
 | S9 | openings path inside the repository: refused | not run |
 | S10 | records already in `runs/` still validate; `sealed:` items behave as before | not run |
-| S11 | runner outstanding: reveal refused. Disposition after a BLIND record: refused. Disposition releases the reveal only if the owner says yes | model |
+| S11 | runner outstanding: reveal refused. Disposition after a BLIND record: refused. Every outstanding runner given a disposition: reveal allowed | model |
 | S12 | author, custodian and validator are exposed by COMMIT itself, then refused BLIND | model |
 | S13 | spent item: BLIND refused, including a run started before the reveal and appended after | model |
 | S14 | COMMIT refused if validation is missing, differs, or is by the author's family | model |
@@ -367,6 +368,6 @@ These limits are stated wherever held-item results are published.
 - Openings: DECIDED 2026-12-31, on the owner's own device. PROPOSED: plus one private
   backup, since a lost nonce makes that seal VOID for good.
 - Reveal: DECIDED 2026-12-31, once every planned runner has committed.
-- OPEN: does a recorded disposition release the reveal?
+- Missing runner: DECIDED 2026-12-31, a recorded disposition releases the reveal.
 
 Observer slots: null.
