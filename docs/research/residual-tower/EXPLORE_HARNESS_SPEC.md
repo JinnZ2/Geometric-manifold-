@@ -297,7 +297,7 @@ BLIND on a held item. The *author* is whoever produced the expected answer.
    goes to the owner privately, labelled with the record's `run_id`. One BLIND record per
    family per item, including a VOID one. `notes` states how many attempts were made.
 4. REVEAL. The owner orders it once every planned runner has committed or has a recorded
-   disposition (below). The expected and validation openings and every runner opening are
+   disposition, with at least one BLIND record (below). The expected and validation openings and every runner opening are
    published, runner openings keyed by `run_id`. The item is then **spent**: no later run
    on it is BLIND.
 5. REVIEW. Only now are outputs compared, and anyone can do it. Every BLIND record on the
@@ -320,8 +320,8 @@ rule out a guess, and a 2-bit answer falls in at most 4 tries.
 
 **Register**: `runs/held_items.jsonl`, append-only, public, no answers and no nonces.
 Events: `not_committed`, `committed` (step 2), `exposed`, `disposition`, `revealed`,
-`recomputed`, `correction`, and `cancelled` if approved (below). Each carries its time, the item and who recorded it. No event
-replaces an earlier one.
+`recomputed`, `correction`, `cancelled`, `disclosed`. Each carries its time, the item and
+who recorded it. No event replaces an earlier one.
 
 **Disposition**: a planned runner that will not commit is recorded by the owner as
 `withdrawn` or `unavailable`, with the reason. It is allowed only if that family has no
@@ -330,11 +330,11 @@ BLIND on the item, and a second disposition for it is refused. A recorded dispos
 releases the reveal (owner decision, 2026-12-31); a runner that is only silent, with
 nothing recorded, still blocks it.
 
-**No runs at all**: under that decision as recorded, an item where every runner has a
-disposition can be revealed with zero BLIND records. PROPOSED by the GPT review, and needs
-the owner's yes: such an item is logged `cancelled` instead of `revealed`, and has no
-results table. The owner may still order the answer published later; that is logged
-separately and makes the item spent.
+**No runs at all** (owner decision, 2026-12-31): a reveal needs at least one BLIND record.
+If every planned runner has a disposition and there are none, the item is logged
+`cancelled`, not `revealed`. It has no results table and takes no later run, and its
+answer stays sealed. The owner may separately order the answer published; that is logged
+as `disclosed` and makes the item spent.
 
 **Later exposure**: an `exposed` event names the family, whether it is `by_role` (this
 section's family rule) or `direct` (someone in that family saw the answer), and whether it
@@ -392,7 +392,7 @@ exists and is consistent, not that people or models behaved as it says.
 | S8 | held BLIND record, status OBSERVED, with `sealed:`, `void` or plain output: refused. Status VOID with anything but `void`: refused | model |
 | S9 | openings path inside the repository: refused | not run |
 | S10 | records already in `runs/` are byte-identical and still validate; `sealed:` items behave as before | not run |
-| S11 | runner outstanding: reveal refused. Disposition after a BLIND record: refused. Every outstanding runner given a disposition: reveal allowed | model |
+| S11 | runner outstanding: reveal refused. Disposition after a BLIND record: refused. Every outstanding runner given a disposition, with at least one BLIND record: reveal allowed | model |
 | S12 | author, custodian and every validator tried are exposed by COMMIT itself, then refused BLIND | model |
 | S13 | spent item: BLIND refused, including a run started before the reveal and appended after | model |
 | S14 | COMMIT refused if validation is missing, differs, or is by the author's family | model |
@@ -417,7 +417,7 @@ exists and is consistent, not that people or models behaved as it says.
 | S33 | new records have the same 19 fields as existing ones | not run |
 | S34 | recompute has a family and outcome; by Claude: refused; a difference: `unresolved`, both kept | model |
 | S35 | published results carry the limits below | not run |
-| S36 | zero BLIND records: `cancelled`, not `revealed` (only if the owner says yes) | model |
+| S36 | zero BLIND records: `cancelled`, not `revealed`; no results table; BLIND refused. `disclosed` only on a cancelled item, only by the owner, once | model |
 | S37 | exposure before, after and at an unknown time: VOID, stands, VOID; a correction keeps the original row | model |
 | S38 | COMMIT without a validation seal: refused. At REVIEW, validation opening missing or its answer different: every record VOID | model |
 | S39 | each runner order names the register commit | not run |
@@ -446,6 +446,6 @@ These limits are stated wherever held-item results are published.
   backup, since a lost nonce makes that seal VOID for good.
 - Reveal: DECIDED 2026-12-31, once every planned runner has committed.
 - Missing runner: DECIDED 2026-12-31, a recorded disposition releases the reveal.
-- OPEN: should an item with zero BLIND records be `cancelled` instead of revealed?
+- No runs at all: DECIDED 2026-12-31, the item is `cancelled`, not revealed.
 
 Observer slots: null.
