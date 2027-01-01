@@ -181,3 +181,150 @@ measures reproducibility across runner, machine and environment. Exposure is
 load-bearing in AUDIT and SUGGEST.
 
 Source: owner order, 2026-11-20.
+
+## Addition 2026-12-31: salted commitments (`sealed2`) for held items (PROPOSED, not built)
+
+Dated addition, appended; the text above is unchanged (sha256 of the file before
+this addition: `46e295b6a1c4fe84314eb0495cd3c35da11c3ca6b6887ea0033704fe1a9db62f`,
+at cd1d102). Status: PROPOSED. No code; the build needs its own order.
+
+Source: Perplexity review of 2026-11-20 (Claude family, unsalted hashes can be
+guessed); scope set by Kimi's response, item 5,
+`../review2-harness-run/REVIEW_RESPONSE_2026-11-21_perplexity_kimi.md`.
+Drafted by Perplexity (Claude family, same family as the harness builder; exposed:
+read the harness, the commitments and the tower source). Not independently reviewed.
+
+### The gap
+
+`sealed:` and `expected/commitments.json` are plain sha256 of the output. Anyone who
+can list the plausible outputs can hash each one and compare.
+
+OBSERVED, 2026-12-31, on the filed commitments: `quarter-tie`, `third-nondyadic` and
+`pi-approx` were each recovered from their hash, from a list of at most 167,042
+candidates per probe, in under 10 s each. The two encoder functions were disabled
+during the run. The list used the public output format, the public grid, and the two
+L0 codes nearest the input. The recovered outputs are not printed here.
+
+### Scope: which items get salt
+
+| item | seal | why |
+|---|---|---|
+| the seven RUNNABLE probes at the current pin | `sealed:` (unchanged) | The output can be had by running the public code, and the unsalted hashes are already in git history. Salt would hide nothing. |
+| `held_answer_probes` (slot VOID) | `sealed2:` required | The seal is the only barrier, if the answer is not derivable. |
+| `planted_defect` known-answer records (`../deviations/PLANTED_DEFECT_SPEC.md` §4, step 3) | `sealed2:` required | Same; some fields have few values (class, carrier). |
+
+Rule: salt an item only if its answer cannot be derived from public files. Salt does
+not turn a derivable probe into a held one.
+
+Cost, and the reason not to salt everything: unsalted seals can be compared by anyone.
+OBSERVED: the 7 Kimi (L2) and 7 Claude (L1) BLIND seals in
+`../review2-harness-run/records_after_kimi_run.jsonl` all equal the commitments, and
+this is checkable from hashes alone. Salted seals lose that until the reveal.
+
+### Construction
+
+```
+sealed2:<sha256 hex of canonical({
+    "scheme":  "explore-harness/sealed2",
+    "role":    "expected" | "record",
+    "subject": <pin_key for a probe; carrier sha256 for a planted defect>,
+    "item":    <probe id or seed id>,
+    "nonce":   <64 lowercase hex characters>,
+    "output":  <the verbatim text being sealed>
+})>
+```
+
+- `canonical` is the harness's existing function (sorted keys, fixed separators, ASCII).
+- `nonce` = `secrets.token_hex(32)`: 256 random bits, one fresh nonce per seal, never
+  reused and never derived from a seed, a date or the item id.
+- `role`, `subject` and `item` are inside the hash, so a seal cannot be moved to another
+  item, pin or role.
+- An *opening* is `{role, subject, item, nonce, output}`. Openings are kept outside the
+  repository. No nonce, and no plain output, is committed before the reveal.
+- New commitments go to `expected/commitments_v2.json`. `commitments.json` is not edited.
+
+### Protocol
+
+The **custodian** holds the expected openings. The custodian is exposed and cannot be a
+BLIND runner on those items.
+
+Custodian: **Claude** (owner decision, chat, 2026-12-31: Claude organizes, the others do
+the research). Conditions, PROPOSED:
+
+- One named Claude session or project does the custody work. It runs no probes on held
+  items.
+- The openings file is stored by the owner, outside the repository. A Claude session can
+  end or lose its context, and a lost nonce makes that seal VOID for good.
+- BLIND runs on held items that are meant to count as cross-family come from non-Claude
+  families. Family is the model, not the app: Perplexity running Claude is Claude.
+- A Claude session that never saw the openings may still run BLIND, at L1 at most, with
+  the shared family stated in `exposure`.
+- Claude built the harness and now also holds the answers. So a non-Claude family
+  recomputes every seal and every REVIEW diff at the reveal.
+
+1. COMMIT. The custodian commits the `sealed2:` values and the list of planned runners
+   before any run.
+2. BLIND. The runner seals its output with its own fresh nonce, commits the record, and
+   only then sends its opening to the custodian. Its own nonce matters: an unsalted
+   record would let the next runner guess from it.
+3. REVIEW. The custodian recomputes both seals, then compares the two plain outputs.
+   The REVIEW record lists diffs only, with no nonce and no plain text.
+4. REVEAL. The owner orders it, per item, once every planned runner has committed.
+   Both openings are published and anyone can recompute steps 1-3. The item is then
+   **spent**: no later run on it can be BLIND.
+
+| case at REVIEW | `status_tag` | `diff` |
+|---|---|---|
+| both seals open, outputs equal | OBSERVED | `[]` |
+| both seals open, outputs differ | OBSERVED | `["output mismatch; reveal pending"]` |
+| a seal does not open, or subject/item differ | VOID | `void`; reason in `notes` |
+| a nonce is lost | VOID, permanently for that seal | `void`; reason in `notes` |
+
+One REVIEW per runner per item. Each match/mismatch answer confirms or rules out one
+guess, so repeated tries would bring the guessing attack back through the custodian.
+
+### Changes a build would make
+
+- `is_sealed()` accepts `sealed2:<64 hex>`. Today the validator refuses it (OBSERVED).
+- `validate_record()` refuses an unsalted `sealed:` for an item marked held.
+- REVIEW for held items takes two openings files and compares outputs. The existing
+  `compare()` stays as it is for `sealed:` items.
+- Any openings path inside the repository is refused, using `outside_repo()`.
+- The record keeps its 19 fields. Existing records stay valid and are not rewritten.
+
+### Acceptance tests for a build
+
+Construction and comparison (S1-S7) passed in a throwaway prototype outside the
+repository, 2026-12-31. S8-S10 need the build and are not run.
+
+| id | test | prototype |
+|---|---|---|
+| S1 | same output, two nonces: seals differ | pass |
+| S2 | both open, same output: `[]` | pass |
+| S3 | planted wrong output: mismatch | pass |
+| S4 | planted wrong nonce: VOID, not mismatch | pass |
+| S5 | changed item, subject or role: seal differs | pass |
+| S6 | empty, short or non-hex nonce refused | pass |
+| S7 | guess list that contains the answer: found if unsalted (control), not found if salted, found again once the nonce is given | pass |
+| S8 | unsalted seal on a held item refused | not run |
+| S9 | openings path inside the repository refused | not run |
+| S10 | all records already in `runs/` still validate | not run |
+
+### What this does not establish
+
+- It does not detect exposure. A runner shown the answer another way still looks BLIND.
+- It does not show that an expected answer is right, only that it was not changed after
+  the commit.
+- Until the reveal, REVIEW results on held items rest on the custodian's word. A false
+  report shows at the reveal, and only if the reveal happens.
+- No slot is filled. `held_answer_probes` and `planted_defect` stay VOID.
+
+### Owner decisions
+
+- Who is the custodian? DECIDED 2026-12-31: Claude (see Protocol).
+- Where is the openings file kept? DECIDED 2026-12-31: on the owner's own device. PROPOSED:
+  plus one private backup, since a single lost copy makes every seal in it VOID.
+- When are items revealed? DECIDED 2026-12-31: once every planned runner has committed.
+  The list of planned runners is written down at COMMIT, so "every" has a fixed meaning.
+
+Observer slots: null.
